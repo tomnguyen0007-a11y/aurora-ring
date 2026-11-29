@@ -1,7 +1,7 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-11-29",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
@@ -65,6 +65,176 @@
         "SLS at 69.8% of NAV is nearly double the 35% single-name trim threshold, in a pre-binary-catalyst biotech with no news that breaks the thesis but no catalyst confirmation either.",
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
+      ]
+    },
+    {
+      "timestamp": "2026-11-29",
+      "run_type": "premarket_research_readonly",
+      "data_sources": [
+        "IBKR get_account_summary/get_account_balances/get_account_positions/get_account_orders",
+        "IBKR get_price_snapshot (last, prior_close, open, high, low, bid_ask)",
+        "WebSearch standard mode"
+      ],
+      "account": {
+        "base_currency": "EUR",
+        "net_liquidation_base_eur": 1845.6,
+        "net_liquidation_usd": 1999.158,
+        "nav_denominator_used_for_pct": "USD net liquidation 1999.158",
+        "usd_cash": 807.18,
+        "eur_cash": 17.41,
+        "stock_market_value_usd": 1191.98,
+        "unrealized_pnl_usd": 214.42,
+        "open_orders": 0,
+        "margin_used": false
+      },
+      "positions": [
+        {
+          "ticker": "SLS",
+          "company": "SELLAS Life Sciences Group",
+          "shares": 66,
+          "avg_price": 9.40494848,
+          "prior_close": 12.77,
+          "open": 12.91,
+          "high": 13.68,
+          "low": 12.5,
+          "last": 13.4697,
+          "bid": 13.46,
+          "ask": 13.47,
+          "vwap_proxy": 13.22,
+          "gap_pct": 5.48,
+          "since_last_run_pct": 5.56,
+          "market_value_usd": 889,
+          "nav_pct": 44.47,
+          "unrealized_pnl_usd": 268.27,
+          "daily_pnl_usd": 46.18,
+          "catalyst": {
+            "name": "REGAL Phase 3 final analysis (galinpepimut-S, AML)",
+            "status": "80th event reached, announced Oct 28 2026; company said database lock/unblinding under way and preliminary topline expected this quarter (per WebSearch, one secondary source says topline this month; unconfirmed)",
+            "next_check": "SELLAS IR / 8-K for topline"
+          },
+          "news_sentiment": "mixed/unverified",
+          "risk_flag": "OVER_CONCENTRATED 44.5% NAV vs 35% trim threshold; binary catalyst imminent",
+          "trim_shares_to_35pct": 14.05,
+          "trim_value_usd_approx": 189.2,
+          "add_guidance": "none - concentration exceeds cap",
+          "setup": "hold/trim into binary event (research only)"
+        },
+        {
+          "ticker": "SPCX",
+          "company": "SpaceX",
+          "shares": 1.6,
+          "avg_price": 159.894375,
+          "prior_close": 127.44,
+          "open": 131.26,
+          "high": 134.44,
+          "low": 129.1,
+          "last": 132.63,
+          "bid": 132.62,
+          "ask": 132.63,
+          "gap_pct": 4.07,
+          "since_last_run_pct": -9.11,
+          "market_value_usd": 212.21,
+          "nav_pct": 10.61,
+          "unrealized_pnl_usd": -43.62,
+          "daily_pnl_usd": 8.3,
+          "catalyst": {
+            "name": "Staggered IPO lockup; full 180-day lockup expiry Dec 8 2026 (per log; 342M-share final tranche per WebSearch)",
+            "status": "WebSearch results describe Aug 2026 earnings and first large unlock as already past; schedule for Dec 8 expiry not re-verified",
+            "next_check": "Dec 8 2026 lockup expiry; bond filing details"
+          },
+          "news_sentiment": "negative-leaning (supply overhang, volatile reaction)",
+          "risk_flag": "WATCH - within cap; lockup supply ~9 days out",
+          "setup": "hold, no add into lockup supply (research only)"
+        },
+        {
+          "ticker": "ANT",
+          "company": "unverified - see flags",
+          "shares": 1,
+          "avg_price": 101,
+          "prior_close": 82.79,
+          "open": 85,
+          "high": 93.39,
+          "low": 84.51,
+          "last": 91.4085,
+          "bid": 91.4,
+          "ask": 91.41,
+          "gap_pct": 10.41,
+          "since_last_run_pct": null,
+          "market_value_usd": 91.41,
+          "nav_pct": 4.57,
+          "unrealized_pnl_usd": -9.59,
+          "daily_pnl_usd": 8.62,
+          "catalyst": {
+            "name": "none identified",
+            "status": "WebSearch returned only Antalpha (ANTA), a different company; no FDA/SEC catalyst found",
+            "next_check": "confirm ticker/company with broker"
+          },
+          "news_sentiment": "unknown",
+          "risk_flag": "identity unverified; not in prior log",
+          "setup": "hold/monitor; gap +10% into 93.39 high, faded to ~91.4 (research only)"
+        }
+      ],
+      "flags": [
+        "DATA MISMATCH: prior log (2026-07-11) shows SLS 69 sh, SPCX 2.6 sh, NAV $1261 and no ANT; live IBKR shows SLS 66, SPCX 1.6, ANT 1, NAV $1999. Live broker data used; prior log values appear stale or from a different record. Confirm.",
+        "CURRENCY: account base is EUR (net liq EUR 1845.60) but positions are USD. Percentages here use USD NAV 1999.16.",
+        "SLS over 35% NAV cap (44.5%) into a binary Phase 3 readout. Trim-to-cap is ~14 shares. Research only.",
+        "SLS news conflict: WebSearch secondary source reports an 18% post-80th-event drop, while IBKR shows +5.5% vs prior close today. Unverified.",
+        "SPCX lockup news found by WebSearch is dated Aug 2026 and conflicts on share counts and prices. Dec 8 2026 full expiry is ~9 days out per prior log; not re-verified.",
+        "ANT: no catalyst found; WebSearch results were for Antalpha (ANTA), a different company. Identity unverified.",
+        "CING was in the routine's search list but is not held in the live account. Not searched.",
+        "Premarket futures: WebSearch returned no current (2026-11-29) futures report; latest results were from May 2026 or earlier.",
+        "Log gap: last_run was 2026-07-11, so overnight news window is roughly 4.5 months, not one night. Searches were not exhaustive.",
+        "Routine script input used live IBKR data piped on stdin; first attempt with no input failed with JSON parse error (operator error, not a script bug)."
+      ],
+      "script_output": [
+        {
+          "ticker": "SLS",
+          "mark_price": 13.4697,
+          "prior_close": 12.77,
+          "gap_pct": 5.48,
+          "since_last_run_pct": 5.56,
+          "market_value": 889.00019,
+          "nav_pct": 44.47,
+          "unrealized_pnl": 268.27359,
+          "daily_pnl": 46.18019,
+          "risk": {
+            "over_35pct_nav": true,
+            "trim_shares_to_reach_35pct": 14.05,
+            "two_pct_nav_target_value_usd": 39.98
+          }
+        },
+        {
+          "ticker": "SPCX",
+          "mark_price": 132.63,
+          "prior_close": 127.44,
+          "gap_pct": 4.07,
+          "since_last_run_pct": -9.11,
+          "market_value": 212.20801,
+          "nav_pct": 10.61,
+          "unrealized_pnl": -43.62299,
+          "daily_pnl": 8.30401,
+          "risk": {
+            "over_35pct_nav": false,
+            "trim_shares_to_reach_35pct": 0,
+            "two_pct_nav_target_value_usd": 39.98
+          }
+        },
+        {
+          "ticker": "ANT",
+          "mark_price": 91.4085,
+          "prior_close": 82.79,
+          "gap_pct": 10.41,
+          "since_last_run_pct": null,
+          "market_value": 91.4085,
+          "nav_pct": 4.57,
+          "unrealized_pnl": -9.5915,
+          "daily_pnl": 8.6185,
+          "risk": {
+            "over_35pct_nav": false,
+            "trim_shares_to_reach_35pct": 0,
+            "two_pct_nav_target_value_usd": 39.98
+          }
+        }
       ]
     }
   ]
