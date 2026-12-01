@@ -1,7 +1,7 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-12-01",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
@@ -66,6 +66,114 @@
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
       ]
+    },
+    {
+      "timestamp": "2026-12-01",
+      "data_sources": {
+        "positions_balances_summary": "IBKR MCP read-only (get_account_summary, get_account_positions, get_account_balances, get_price_snapshot, search_contracts)",
+        "script": "scripts/premarket-research.js, stdin input built from IBKR data; prior_run = 2026-07-11 entry",
+        "prior_close_method": "derived as last price minus IBKR 'change' field (IBKR prior_close field returned empty)",
+        "news": "WebSearch standard mode; secondary aggregator sources unless noted"
+      },
+      "account": {
+        "base_currency": "EUR",
+        "nav_usd": 2110.94,
+        "nav_eur_base": 1950.75,
+        "cash_usd": 807.18,
+        "cash_eur": 17.41,
+        "buying_power_eur": 756.68,
+        "unrealized_pnl_usd": 326.20,
+        "realized_pnl": 0,
+        "leverage": "0.61",
+        "margin_used": false,
+        "scorecard_vs_2026-07-11": {
+          "nav_eur_change_pct": 76.1,
+          "nav_usd_change_pct": 67.4,
+          "note": "Nominal only. Deposits/withdrawals since July not visible in this data, so this is not a return figure."
+        }
+      },
+      "positions": [
+        {
+          "ticker": "ANT",
+          "company": "Anthropic PBC Class A (IBKR contract resolves to Nasdaq ANT, conid 943990769)",
+          "shares": 1,
+          "avg_price": 101,
+          "mark_price": 103.24,
+          "prior_close": 106.46,
+          "gap_pct": -3.02,
+          "since_last_run_pct": null,
+          "market_value": 103.24,
+          "nav_pct": 4.89,
+          "unrealized_pnl": 2.24,
+          "daily_pnl": -3.21,
+          "catalyst": {
+            "name": "Newly listed; staged lockup releases and first public earnings",
+            "status": "Secondary sources say Nasdaq first trade ~2026-11-19 with a 30% debut pop; lockup tranches at 27/48/62/76 days after final prospectus; earnings-linked releases. Not verified against S-1/424B or SEC filings. Sources conflict on exact dates.",
+            "next_check": "First lockup tranche date; first public earnings date; 424B prospectus"
+          },
+          "risk_flag": "Below 35% cap. Above 2% NAV target, so no add-sizing flag. Newly listed name: high volatility; 52w range in IBKR data is only since listing."
+        },
+        {
+          "ticker": "SLS",
+          "company": "SELLAS Life Sciences Group",
+          "shares": 66,
+          "avg_price": 9.40494848,
+          "mark_price": 14.82,
+          "prior_close": 14.56,
+          "gap_pct": 1.79,
+          "since_last_run_pct": 16.14,
+          "market_value": 978.12,
+          "nav_pct": 46.34,
+          "unrealized_pnl": 357.39,
+          "daily_pnl": 17.16,
+          "catalyst": {
+            "name": "REGAL Phase 3 (galinpepimut-S, AML) final analysis",
+            "status": "80th event reached; company IR announced 2026-10-28, triggering final analysis (database lock, unblind, stats). Topline guided for the current quarter per a secondary summary (Q4 2026). Aggregator reports an ~18% stock drop on the 80th-event news; not verified against IR price data.",
+            "next_check": "Topline press release / 8-K; any FDA/BLA commentary"
+          },
+          "risk_flag": "OVER_CONCENTRATED 46.3% NAV vs 35% trim threshold. Binary topline possibly inside ~30 days. Trim 16.15 shares (~$239) to reach 35% NAV."
+        },
+        {
+          "ticker": "SPCX",
+          "company": "SpaceX",
+          "shares": 1.6,
+          "avg_price": 159.894375,
+          "mark_price": 139.17,
+          "prior_close": 137.91,
+          "gap_pct": 0.91,
+          "since_last_run_pct": -4.63,
+          "market_value": 222.67,
+          "nav_pct": 10.55,
+          "unrealized_pnl": -33.16,
+          "daily_pnl": 2.00,
+          "catalyst": {
+            "name": "$25B senior unsecured bond (priced ~2026-07-01; proceeds refinance bridge loan) and staged IPO lockup",
+            "status": "Bond priced; secondary sources report 5 tranches, 5.35%–6.65%, maturities 2031–2056. Lockup timing conflicts across sources (first ~20% unlock after first earnings, expected ~early Aug 2026; other sources cite 70/90-day tranches). Full lockup expiry Dec 8 2026 per July log. Not verified against prospectus or 8-K.",
+            "next_check": "Q2/Q3 earnings dates; 8-K/S-1 unlock schedule; bond prospectus"
+          },
+          "risk_flag": "WATCH. Within cap at 10.6% NAV. Lockup supply and the Dec 8 2026 full expiry are both in the forward window."
+        }
+      ],
+      "position_changes_since_last_log": [
+        "ANT: new position, 1 share, avg 101 (not in 2026-07-11 log).",
+        "SLS: 69 -> 66 shares. Avg cost 14.33 in July log vs 9.40 in IBKR now. Discrepancy unexplained; check the July log or IBKR lot history.",
+        "SPCX: 2.6 -> 1.6 shares. Avg cost 171.12 in July log vs 159.89 in IBKR now. Discrepancy unexplained."
+      ],
+      "data_gaps": [
+        "IBKR prior_close, open, high and low fields returned empty; prior close derived from change field.",
+        "Pre-market S&P 500 futures for 2026-12-01 not found by search. Not reported.",
+        "CING: news checked, but CING is NOT a current holding; no position data. Recorded as watch-only.",
+        "Script expects NAV in USD; used IBKR net liquidation USD 2110.94."
+      ],
+      "flags": [
+        "SLS at 46.3% NAV is over the 35% trim threshold. Binary REGAL topline is guided for Q4 2026. Trim 16.15 shares (~$239) reaches 35%. Recommendation only; no order placed.",
+        "Three position/cost-basis changes since the 2026-07-11 log are unexplained (SLS shares and avg cost, SPCX shares and avg cost, ANT new). Verify before relying on the July record.",
+        "Holdings have gone from 0% USD cash to USD 807 cash. Account is no longer fully invested.",
+        "SPCX Dec 8 2026 full lockup expiry and lockup tranches are in the forward window; sources conflict on dates.",
+        "ANT is newly listed; secondary-source dates unverified."
+      ],
+      "trades_placed": 0,
+      "trade_note": "READ-ONLY. No orders placed, modified or queued. No instructions found in news or tool output that asked for trades."
     }
   ]
 }
