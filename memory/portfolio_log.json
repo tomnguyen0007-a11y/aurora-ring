@@ -1,7 +1,7 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-12-02",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
@@ -66,6 +66,130 @@
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
       ]
+    },
+    {
+      "timestamp": "2026-12-02",
+      "run_type": "premarket-research (read-only, no orders)",
+      "data_sources": {
+        "positions_and_balances": "IBKR get_account_positions / get_account_balances / get_account_summary",
+        "quotes": "IBKR get_price_snapshot (SMART)",
+        "news": "WebSearch standard mode; results partly undated or conflicting"
+      },
+      "account": {
+        "base_currency": "EUR",
+        "net_liquidation_eur": 2892.88,
+        "nav_usd_equiv_at_0_9209103": 3141.33,
+        "cash_total_eur": 1296.19,
+        "cash_by_currency": {
+          "USD": 496.18,
+          "CZK": 20000,
+          "EUR": 17.41
+        },
+        "stock_market_value_eur": 1596.69,
+        "unrealized_pnl_usd": 445.25,
+        "leverage": "0.55",
+        "margin_used": false,
+        "open_orders": 0
+      },
+      "positions": [
+        {
+          "ticker": "SLS",
+          "company": "SELLAS Life Sciences Group",
+          "shares": 86,
+          "avg_cost_usd": 10.83,
+          "mark_usd": 16.41,
+          "prior_close_usd": 16.65,
+          "gap_pct": -1.44,
+          "market_value_usd": 1411.26,
+          "nav_pct": 44.93,
+          "unrealized_pnl_usd": 479.53,
+          "daily_pnl_usd": -20.64,
+          "since_last_run_pct": 28.61,
+          "catalyst": {
+            "name": "REGAL Ph3 final analysis (80th event)",
+            "status": "Search result reports 80th death event reached (dated Oct 28 2026); topline guided for later in Q4 2026; database lock, unblinding and disclosure still pending; no FDA regulatory item tied to readout found",
+            "next_check": "SELLAS IR / 8-K for topline; any database-lock notice"
+          },
+          "risk": {
+            "over_35pct_nav": true,
+            "trim_shares_to_35pct": 19,
+            "trim_value_usd_approx": 312,
+            "two_pct_nav_target_usd": 62.83
+          },
+          "sentiment_score": "neutral: binary event pending, no thesis-breaking news found"
+        },
+        {
+          "ticker": "SPCX",
+          "company": "SpaceX",
+          "shares": 1.6,
+          "avg_cost_usd": 159.89,
+          "mark_usd": 135.46,
+          "prior_close_usd": 137.5,
+          "gap_pct": -1.48,
+          "market_value_usd": 216.74,
+          "nav_pct": 6.9,
+          "unrealized_pnl_usd": -39.09,
+          "daily_pnl_usd": -3.26,
+          "since_last_run_pct": -7.17,
+          "catalyst": {
+            "name": "IPO lockup tranches and $25B investment-grade bond (priced)",
+            "status": "Sources conflict on unlock dates; 2026-07-11 log said full lockup expires Dec 8 2026 (6 days out); not verified against S-1 or SEC filings",
+            "next_check": "Verify lockup schedule in S-1 / SEC EDGAR before relying on dates"
+          },
+          "risk": {
+            "over_35pct_nav": false,
+            "trim_shares_to_35pct": 0,
+            "two_pct_nav_target_usd": 62.83
+          },
+          "sentiment_score": "slightly negative: supply overhang from unlocks; bond deal not described as a credit negative by sources"
+        },
+        {
+          "ticker": "ANT",
+          "company": "UNVERIFIED - identity unknown",
+          "shares": 1,
+          "avg_cost_usd": 101,
+          "mark_usd": 105.9,
+          "prior_close_usd": 110.76,
+          "gap_pct": -4.39,
+          "market_value_usd": 105.9,
+          "nav_pct": 3.37,
+          "unrealized_pnl_usd": 4.9,
+          "daily_pnl_usd": -4.86,
+          "since_last_run_pct": null,
+          "catalyst": {
+            "name": "none identified",
+            "status": "Search returned Antalpha (ANTA, roughly $8 in cited reports); does not match IBKR $105.90 - company behind contract 943990769 not identified",
+            "next_check": "Confirm the company behind IBKR contract 943990769"
+          },
+          "risk": {
+            "over_35pct_nav": false,
+            "trim_shares_to_35pct": 0,
+            "two_pct_nav_target_usd": 62.83
+          },
+          "sentiment_score": "unknown"
+        }
+      ],
+      "setups": {
+        "SLS": "hold; no add (already about 45% of NAV). Rule-based trim of about 19 sh (about $312) to get under 35% NAV ahead of binary readout. For Tom to decide; not executed.",
+        "SPCX": "hold; watch lockup supply and earnings date; within concentration cap.",
+        "ANT": "no view; identity unverified; do not act until confirmed."
+      },
+      "flags": [
+        "SLS at about 45% of NAV, above the 35% trim threshold; binary topline may land any time in Q4 2026.",
+        "Live IBKR holdings differ materially from the 2026-07-11 log (SLS 69 to 86 sh, SPCX 2.6 to 1.6 sh, new ANT position); NAV history cannot be reconciled without deposit and trade records.",
+        "ANT position identity unverified; web search returned a different company.",
+        "SPCX lockup schedule sources conflict; full expiry date in log (Dec 8 2026) not confirmed.",
+        "Premarket S&P 500 futures for 2026-12-02 not available from search; no market-level read.",
+        "Earlier script invocation ran with empty stdin and failed; this run used live IBKR data as input."
+      ],
+      "compounding_scorecard": {
+        "unrealized_pnl_usd_total": 445.25,
+        "unrealized_pnl_eur_total": 410.04,
+        "cash_eur": 1296.19,
+        "net_liq_eur": 2892.88,
+        "note": "NAV not comparable to 2026-07-11: different position sizes and unknown deposits or withdrawals."
+      },
+      "trades_placed": 0
     }
   ]
 }
