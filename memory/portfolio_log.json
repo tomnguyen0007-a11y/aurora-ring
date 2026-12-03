@@ -1,7 +1,7 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-12-03",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
@@ -65,6 +65,114 @@
         "SLS at 69.8% of NAV is nearly double the 35% single-name trim threshold, in a pre-binary-catalyst biotech with no news that breaks the thesis but no catalyst confirmation either.",
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
+      ]
+    },
+    {
+      "timestamp": "2026-12-03",
+      "source": "IBKR live pull (account summary, positions, balances, price snapshot, open orders=0); premarket-research.js run on live inputs",
+      "data_quality_notes": [
+        "Prior log entry dated 2026-07-11 is about 5 months stale; since_last_run_pct compares against July marks and is informational only.",
+        "SLS prior_close not returned by IBKR snapshot; gap_pct unavailable.",
+        "ANT identity not reconciled: news search returned Anthropic (IPO $83, reported below IPO price late Nov 2026), which conflicts with IBKR mark ~116. Verify contract 943990769 before acting.",
+        "NAV USD derived from account EUR net liquidation 2923.68 at USD rate 0.92285805 = about 3168.1 USD. Position market values sum to 1753.14 USD vs 1762.55 reported stock_market_value (price timing)."
+      ],
+      "account": {
+        "net_liquidation_eur": 2923.68,
+        "net_liquidation_usd_derived": 3168.1,
+        "cash_usd": 496.18,
+        "cash_czk": 20000,
+        "cash_eur": 17.41,
+        "unrealized_pnl_usd": 429.97,
+        "daily_pnl_usd": -16,
+        "leverage": "0.56",
+        "margin_used": false,
+        "open_orders": 0
+      },
+      "positions": [
+        {
+          "ticker": "SLS",
+          "company": "SELLAS Life Sciences Group",
+          "shares": 86,
+          "avg_price": 10.83,
+          "mark_price": 16.46,
+          "prior_close": null,
+          "gap_pct": null,
+          "since_last_run_pct": 29,
+          "market_value_usd": 1415.56,
+          "nav_pct": 44.68,
+          "unrealized_pnl_usd": 483.83,
+          "daily_pnl_usd": -18.06,
+          "risk_flag": "OVER_CONCENTRATED - 44.7% NAV vs 35% trim; trim about 18.6 sh to reach 35%",
+          "catalyst": {
+            "name": "REGAL Phase 3 (galinpepimut-S, AML) topline",
+            "status": "80th event reached 2026-10-28; database lock and unblinding pending; company said topline expected this quarter (Q4 2026); primary endpoint overall survival",
+            "next_check": "SLS 8-K / press release with topline"
+          }
+        },
+        {
+          "ticker": "SPCX",
+          "company": "SpaceX",
+          "shares": 1.6,
+          "avg_price": 159.89,
+          "mark_price": 138.34,
+          "prior_close": 139.87,
+          "gap_pct": -1.09,
+          "since_last_run_pct": -5.19,
+          "market_value_usd": 221.35,
+          "nav_pct": 6.99,
+          "unrealized_pnl_usd": -34.48,
+          "daily_pnl_usd": -2.44,
+          "risk_flag": "WITHIN CAP",
+          "catalyst": {
+            "name": "Staggered IPO lockup tranches plus ~$25B bond (priced around Jul 1)",
+            "status": "Search sources mixed: unlock tranches June through August; one report of up to 328M shares unlocking. Earlier log said full lockup expires Dec 8 2026 - unverified",
+            "next_check": "Confirm unlock calendar and full lockup date"
+          }
+        },
+        {
+          "ticker": "ANT",
+          "company": "UNRECONCILED - see data_quality_notes",
+          "shares": 1,
+          "avg_price": 101,
+          "mark_price": 116.23,
+          "prior_close": 111.78,
+          "gap_pct": 3.98,
+          "since_last_run_pct": null,
+          "market_value_usd": 116.23,
+          "nav_pct": 3.67,
+          "unrealized_pnl_usd": 15.23,
+          "daily_pnl_usd": 4.45,
+          "risk_flag": "NEW POSITION SINCE LAST LOG - no catalyst mapped",
+          "catalyst": null
+        }
+      ],
+      "script_output": {
+        "trim_shares_to_reach_35pct_SLS": 18.63,
+        "two_pct_nav_target_value_usd": 63.36
+      },
+      "flags": [
+        "SLS at 44.7% of NAV, above 35% single-name threshold; topline readout is a binary event; position is up about 52% vs average cost.",
+        "Cash is 496 USD (about 16% of NAV) plus CZK 20000 and EUR 17. Enough to add at the 2% NAV target (about 63 USD), but the add rule does not support adding to an over-concentrated name.",
+        "ANT identity unverified; news search suggests Anthropic (IPO $83), which conflicts with the 116 mark.",
+        "July log positions (SLS 69 sh, SPCX 2.6 sh) do not match IBKR (SLS 86 sh, SPCX 1.6 sh). Changes between runs are unexplained - check trade history.",
+        "No orders placed. Read-only routine."
+      ],
+      "trade_ideas": [
+        {
+          "ticker": "SLS",
+          "sentiment": "binary-pending",
+          "setup": "HOLD into topline; consider trimming about 18 sh before the event to bring under 35% NAV if the concentration rule is enforced; do not add."
+        },
+        {
+          "ticker": "SPCX",
+          "sentiment": "negative-leaning supply overhang",
+          "setup": "HOLD; small position at 7% NAV; watch reaction to lockup tranches."
+        },
+        {
+          "ticker": "ANT",
+          "sentiment": "unknown",
+          "setup": "HOLD pending identity check; no add."
+        }
       ]
     }
   ]
