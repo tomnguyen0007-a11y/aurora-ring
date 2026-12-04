@@ -1,7 +1,7 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-12-04",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
@@ -66,6 +66,140 @@
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
       ]
+    },
+    {
+      "timestamp": "2026-12-04",
+      "run_type": "read-only premarket research; no orders placed",
+      "data_quality": {
+        "positions_vs_prior_log": "MISMATCH: prior run (2026-07-11) had SLS 69 sh, SPCX 2.6 sh, NAV USD 1261; live IBKR now shows SLS 111 sh, SPCX 1.6 sh, ANT 1 sh (new). Source of change unknown; not verified.",
+        "prior_close": "SLS and SPCX prior_close derived as last minus change (not returned directly). ANT prior close 121.04 returned directly.",
+        "stale_quote": "SLS last-trade timestamp ~87 min older than ANT/SPCX; SLS bid/ask 17.50/18.00 (~3% spread).",
+        "nav_basis": "Script NAV = USD net liq of positions+USD cash 2347.11. IBKR summary NAV EUR 2979.17 (~USD 3216); balances BASE NAV EUR 3011.88 (~USD 3251); CZK 20000 cash (~EUR 821) appears in balances but not in summary. Unreconciled.",
+        "premarket_futures": "NOT FOUND for 2026-12-04; search returned 2025 results only."
+      },
+      "account": {
+        "currency_base": "EUR",
+        "nav_eur_summary": 2979.17,
+        "nav_eur_balances_base": 3011.88,
+        "nav_usd_positions_basis": 2347.11,
+        "cash_eur": 880.01,
+        "cash_czk": 20000,
+        "cash_usd": 45.93,
+        "cash_eur_loose": 17.41,
+        "unrealized_pnl_usd": 561.56,
+        "leverage": "0.7",
+        "margin_used": false,
+        "nav_vs_prior_run": "USD 1261 -> 2347 (+86%), but deposits/withdrawals and trades since 2026-07-11 are unknown, so this is not a return figure."
+      },
+      "positions": [
+        {
+          "ticker": "SLS",
+          "company": "SELLAS Life Sciences Group",
+          "shares": 111,
+          "avg_price": 12.45,
+          "mark_price": 17.38,
+          "prior_close": 17.66,
+          "gap_pct": -1.59,
+          "since_last_run_pct": 36.21,
+          "market_value": 1965.81,
+          "nav_pct_positions_basis": 83.75,
+          "nav_pct_incl_cash_basis": 47.5,
+          "unrealized_pnl": 583.83,
+          "daily_pnl": 5.55,
+          "trim_shares_to_35pct": {
+            "positions_basis": 63.73,
+            "incl_cash_basis": 29.8
+          },
+          "catalyst": {
+            "name": "REGAL Phase 3 (galinpepimut-S, AML), overall survival primary endpoint",
+            "status": "80th event reached 2026-10-28 (8-K/PR). Company guided preliminary topline in Q4 2026 after database lock and unblinding. Nov 18 2026 8-K: underwritten offering of 11,538,462 sh at USD 13.00 (30-day greenshoe).",
+            "days_to_catalyst": "0-30 (guided Q4 2026)"
+          },
+          "risk_flag": "CRITICAL_CONCENTRATION: 84% of positions-basis NAV vs 35% cap; a 50% drop = ~USD 983 loss (~42% of NAV) on the binary readout",
+          "sources": [
+            "https://finviz.com/news/410013/sellas-life-sciences-reaches-80th-event-in-phase-3-regal-trial-of-galinpepimut-s-gps-in-acute-myeloid-leukemia",
+            "https://www.globenewswire.com/news-release/2026/10/28/3390187/0/en/index.html",
+            "https://www.sec.gov/Archives/edgar/data/0001390478/000139047826000021/sls-20261112.htm"
+          ]
+        },
+        {
+          "ticker": "SPCX",
+          "company": "SpaceX",
+          "shares": 1.6,
+          "avg_price": 159.89,
+          "mark_price": 135.19,
+          "prior_close": 138.74,
+          "gap_pct": -2.56,
+          "since_last_run_pct": -7.35,
+          "market_value": 216.46,
+          "nav_pct_positions_basis": 9.22,
+          "unrealized_pnl": -39.37,
+          "daily_pnl": -5.52,
+          "catalyst": {
+            "name": "IPO lockup: final 180-day expiry; staged releases keyed to earnings",
+            "status": "Full lockup expiry Dec 8 2026 per one source, Dec 9 per another. Q3 earnings release unlocks ~1.3B shares two trading days after Q3 results (Q3 date not confirmed). Earlier tranches (Aug) have already passed; the July log assumption of a lockup in 2-3 weeks is stale.",
+            "days_to_catalyst": "4-5 (expiry)"
+          },
+          "risk_flag": "WATCH: expiry 4-5 days out; stock -7.4% since last run and 15% below avg cost",
+          "sources": [
+            "https://www.fool.com/investing/2026/08/31/circle-your-calendars-sept-9-huge-day-for-spacex/",
+            "https://www.webull.com/news/15340149206230016"
+          ]
+        },
+        {
+          "ticker": "ANT",
+          "company": "UNVERIFIED (search returned Anthropic-related items only; ticker not confirmed)",
+          "shares": 1,
+          "avg_price": 101,
+          "mark_price": 118.05,
+          "prior_close": 121.04,
+          "gap_pct": -2.47,
+          "market_value": 118.1,
+          "nav_pct_positions_basis": 5.03,
+          "unrealized_pnl": 17.1,
+          "daily_pnl": -2.94,
+          "catalyst": {
+            "name": "none confirmed",
+            "status": "No verified company catalyst found. Search returned an unverified headline on an analyst upgrade of a different company after an Anthropic IPO filing.",
+            "days_to_catalyst": null
+          },
+          "risk_flag": "IDENTITY UNCONFIRMED - confirm the instrument in IBKR before acting",
+          "sources": [
+            "https://stocktwits.com/symbol/ANT"
+          ]
+        }
+      ],
+      "flags": [
+        "SLS is 84% of positions-basis NAV (47% if CZK cash counted) against a 35% trim threshold, going into a binary Phase 3 OS readout guided for Q4 2026. Current quarter is now.",
+        "SLS Nov 2026 offering priced at USD 13.00; stock at 17.38 now. Dilution is already in the share count only if the 11.5M shares were issued; not verified in this run.",
+        "SPCX lockup expiry Dec 8/9 2026, 4-5 days out, with a conflicting-date source. Q3 earnings unlock (~1.3B sh) pending.",
+        "Live positions differ from the 2026-07-11 log (SLS 69 vs 111 sh, SPCX 2.6 vs 1.6, ANT new). Confirm trades and deposits.",
+        "NAV does not reconcile across IBKR summary, balances, and the CZK 20000 cash line.",
+        "No premarket futures data for 2026-12-04 found.",
+        "CING (in routine watchlist) is not held in this account; not researched."
+      ],
+      "strategy": {
+        "SLS": {
+          "levels": "prev close ~17.66 (derived), open n/a, high/low n/a, bid 17.50 / ask 18.00 (wide), cost 12.45, gap -1.59%",
+          "catalyst_playbook": "Binary OS readout. Hold as-is = full binary exposure. Option A: trim toward 35% before readout (~30-66 sh depending on NAV basis). Option B: hold and accept ~USD 983 downside on a 50% drop. Option C: add size - not recommended given concentration.",
+          "news_sentiment": "mixed/neutral: event reached, topline pending, dilution overhang",
+          "setup": "hold or trim into strength; avoid adding"
+        },
+        "SPCX": {
+          "levels": "prev close ~138.74 (derived), last 135.19, bid 135.28 / ask 135.40, cost 159.89, gap -2.56%",
+          "catalyst_playbook": "Expiry Dec 8/9. Supply overhang likely near-term. Hold small position; no add.",
+          "news_sentiment": "negative-leaning: lockup supply",
+          "setup": "fade/hold; small size"
+        },
+        "ANT": {
+          "levels": "prev close 121.04, last 118.05, gap -2.47%, cost 101",
+          "catalyst_playbook": "Unverified instrument. No action until identity confirmed.",
+          "news_sentiment": "unknown",
+          "setup": "hold, confirm identity"
+        }
+      },
+      "two_pct_nav_target_value_usd": 46.94,
+      "trades_placed": 0
     }
   ]
 }
