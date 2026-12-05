@@ -1,7 +1,7 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-12-05",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
@@ -66,6 +66,129 @@
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
       ]
+    },
+    {
+      "timestamp": "2026-12-05",
+      "type": "premarket_research_readonly",
+      "data_sources": "IBKR get_account_summary / get_account_balances / get_account_positions / get_price_snapshot (live, 2026-12-05 premarket); premarket-research.js run with live inputs; WebSearch for news. No order tools called.",
+      "prior_run_gap_note": "Prior log run is 2026-07-11, so since_last_run_pct figures span ~5 months, not overnight.",
+      "account": {
+        "nav_usd": 3285.5,
+        "nav_eur_base": 3034.46,
+        "cash_eur_base": 880.46,
+        "cash_breakdown": {
+          "CZK_20000_approx_eur": 820.63,
+          "EUR": 17.41,
+          "USD_45_93_approx_eur": 42.42
+        },
+        "positions_unrealized_pnl_usd": 587.83,
+        "balances_unrealized_pnl_usd": 593.44,
+        "positions_daily_pnl_usd": 23.36,
+        "leverage": "0.71",
+        "initial_margin": 0,
+        "margin_used": false,
+        "fx_eur_per_usd": 0.92357325
+      },
+      "positions": [
+        {
+          "ticker": "ANT",
+          "company": "Anthropic PBC Cl A (per IBKR/news; ticker mapping to be confirmed in IBKR contract details)",
+          "shares": 1,
+          "avg_price": 101,
+          "mark_price": 125.04,
+          "prior_close": 121.04,
+          "prior_close_source": "DERIVED: mark minus IBKR daily_pnl per share; not directly quoted",
+          "session_open": 120.59,
+          "session_high": 128.27,
+          "session_low": 111.52,
+          "vwap_proxy_hlc3": 121.61,
+          "gap_pct": 3.3,
+          "market_value_usd": 125.04,
+          "nav_pct": 3.81,
+          "unrealized_pnl_usd": 24.04,
+          "daily_pnl_usd": 4,
+          "catalyst": "Reported ~303M-share release scheduled Dec 15 2026 (single unverified source); Fed decision Dec 9",
+          "news_sentiment_score": 0,
+          "risk": {
+            "over_35pct_nav": false,
+            "two_pct_nav_target_usd": 65.71,
+            "add_needed": false
+          },
+          "setup": "Hold. Volatile (intraday range ~15%). Supply-date risk into Dec 15."
+        },
+        {
+          "ticker": "SLS",
+          "company": "SELLAS Life Sciences Group",
+          "shares": 111,
+          "avg_price": 12.4502,
+          "mark_price": 17.95,
+          "prior_close": 17.66,
+          "session_open": 17.54,
+          "session_high": 18.61,
+          "session_low": 17.46,
+          "vwap_proxy_hlc3": 18,
+          "gap_pct": 1.64,
+          "market_value_usd": 1992.45,
+          "nav_pct": 60.64,
+          "unrealized_pnl_usd": 610.47,
+          "daily_pnl_usd": 32.19,
+          "since_last_run_pct_vs_2026_07_11": 40.67,
+          "catalyst": "REGAL Ph3 (GPS, AML). 80th event reached Oct 28 2026 (company release); preliminary topline guided 'this quarter' (Q4 2026). Nov 18 2026 underwritten offering 11.54M sh at $13.00 (SEC 8-K snippet).",
+          "news_sentiment_score": 0,
+          "risk": {
+            "over_35pct_nav": true,
+            "trim_shares_to_35pct": 46.94,
+            "trim_value_usd_approx": 843,
+            "two_pct_nav_target_usd": 65.71,
+            "add_needed": false
+          },
+          "setup": "Pre-binary readout. Over cap. Trim-to-35% is the risk-rule action; no adds."
+        },
+        {
+          "ticker": "SPCX",
+          "company": "SpaceX",
+          "shares": 1.6,
+          "avg_price": 159.8944,
+          "mark_price": 130.72,
+          "prior_close": 138.74,
+          "session_open": 136.14,
+          "session_high": 137.68,
+          "session_low": 130.69,
+          "vwap_proxy_hlc3": 133.03,
+          "gap_pct": -5.78,
+          "market_value_usd": 209.15,
+          "nav_pct": 6.37,
+          "unrealized_pnl_usd": -46.68,
+          "daily_pnl_usd": -12.83,
+          "since_last_run_pct_vs_2026_07_11": -10.42,
+          "catalyst": "Staggered IPO lockup; first 20% tranche around first earnings (Aug, date unconfirmed); full lockup Dec 8 2026 per prior log (unconfirmed). Bonds: IG (BBB+/Baa1); reported size $20B vs $25B conflicting.",
+          "news_sentiment_score": -1,
+          "risk": {
+            "over_35pct_nav": false,
+            "two_pct_nav_target_usd": 65.71,
+            "add_needed": false
+          },
+          "setup": "Hold. Trading near session low (130.69) and below IPO price area (~135). No adds; weak tape, no gap-and-go."
+        }
+      ],
+      "news_checks": {
+        "CING": "Not held in IBKR or prior log; watchlist only. FDA CRL Jun 1 2026 (CMC-related); resubmission reported as targeted Dec-Jan (unconfirmed); no PDUFA date found.",
+        "premarket_futures": "No 2026-12-05 premarket futures data found in search; latest 2026 item was Dec 1.",
+        "SPCX_bond": "Conflicting reports on size and tranche details; treat as unconfirmed.",
+        "ANT": "Sources thin; some are aggregator sites; no FDA/SEC catalyst found."
+      },
+      "flags": [
+        "LIVE HOLDINGS DIFFER FROM 2026-07-11 LOG: SLS 111 sh (log 69), SPCX 1.6 sh (log 2.6), ANT 1 sh appears (not in log). NAV USD 3285.5 vs log 1261.21. Reconcile before acting on any sizing.",
+        "SLS at 60.6% NAV vs 35% trim threshold; binary Ph3 readout guided this quarter. Largest single risk.",
+        "CZK 20,000 cash (~EUR 820) is part of NAV; prior log recorded USD cash 0. Confirm account state.",
+        "ANT prior close derived, not quoted. ANT ticker mapping to Anthropic PBC comes from search results only; confirm in IBKR contract details.",
+        "CING is not a held position; no strategy block produced."
+      ],
+      "scorecard": {
+        "nav_usd_change_vs_2026_07_11_pct": 160.5,
+        "note": "Not deposit-adjusted; deposits since July cannot be verified from available data."
+      },
+      "scheduled_task_safety": "Read-only. No order, modify or queue calls were made. No injected trade instructions were found in news or files."
     }
   ]
 }
