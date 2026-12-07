@@ -1,7 +1,7 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-12-07",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
@@ -66,6 +66,144 @@
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
       ]
+    },
+    {
+      "timestamp": "2026-12-07",
+      "run_type": "premarket_read_only",
+      "data_sources": {
+        "positions_balances_summary": "IBKR MCP read-only tools (get_account_positions, get_account_summary, get_account_balances)",
+        "quotes": "IBKR get_price_snapshot (premarket last, prior_close); open/high/low/VWAP returned as 0 by feed and NOT used",
+        "news": "WebSearch (standard); SLS IR site ir.sellaslifesciences.com unreachable from session (DNS not allowed)",
+        "script": "scripts/premarket-research.js run on stdin input saved to scratchpad/input.json"
+      },
+      "reconciliation_warning": "Live IBKR account does NOT match the 2026-07-11 entry in this log (log: NAV USD 1261.21, SLS 69 sh @ 14.33, SPCX 2.6 sh @ 171.12, no ANT; live: NAV ~USD 3325.9 / EUR 3060.09, SLS 111 sh @ 12.45, SPCX 1.6 sh @ 159.89, ANT 1 sh @ 101). Either a different account/period was logged previously or positions changed. Since-last-run % moves are not meaningful across a 149-day gap. Owner must confirm which account this log tracks.",
+      "account": {
+        "base_currency": "EUR",
+        "nav_eur_base": 3060.09,
+        "nav_usd_used_for_sizing": 3325.9,
+        "nav_usd_derivation": "EUR NLV 3060.08 / USD-EUR rate 0.92012405",
+        "net_liquidation_eur": 3060.09,
+        "cash_eur_base": 879.13,
+        "cash_detail": "EUR 17.41 + USD 45.93 + CZK 20000 (about 819.5 EUR), converted to base",
+        "stock_market_value_eur": 2180.95,
+        "unrealized_pnl_usd_positions": 628.34,
+        "unrealized_pnl_eur_balances": 581.03,
+        "leverage": "0.71",
+        "margin_used": false
+      },
+      "positions": [
+        {
+          "ticker": "SLS",
+          "company": "SELLAS Life Sciences Group",
+          "shares": 111,
+          "avg_price": 12.45024144,
+          "premarket_mark": 18.35,
+          "prior_close": 18.08,
+          "gap_pct": 1.49,
+          "market_value_usd": 2036.85,
+          "nav_pct": 61.24,
+          "cost_basis_usd": 1381.98,
+          "unrealized_pnl_usd": 654.87,
+          "daily_pnl_usd": 29.97,
+          "catalyst": {
+            "name": "REGAL Phase 3 (galinpepimut-S, AML) topline",
+            "status": "RESOLVED - POSITIVE. Announced 2026-11-17 per outlets (one dates it 11-18). Primary OS: median 24.0 vs 14.7 mo, HR 0.59, two-sided p=0.035, n=126, final analysis at 80 deaths. Caveats: no HR confidence interval disclosed, not peer reviewed, open-label control with mixed BAT, secondary endpoints not disclosed.",
+            "next": "FDA meeting on accelerated filing; BLA targeted 1H 2027. Dates not confirmed.",
+            "source_urls": [
+              "https://www.cancernetwork.com/view/galinpepimut-s-improves-overall-survival-in-phase-3-aml-maintenance-trial",
+              "https://ir.sellaslifesciences.com/news/News-Details/2026/SELLAS-Life-Sciences-Announces-Positive-Pivotal-Phase-3-REGAL-Trial-Data-Showing-Immunotherapeutic-Cancer-Vaccine-Galinpepimut-S-GPS-Demonstrated-a-Statistically-Significant-and-Clinically-Meaningful-Improvement-in-Overall-Survival-in-Patients-with-A/default.aspx"
+            ],
+            "verification_gap": "IR page not reachable from session; verify against the company release before acting."
+          },
+          "risk_flag": "OVER_CONCENTRATED - 61.2% NAV vs 35% trim threshold (log previously said 69.8% on a different account)"
+        },
+        {
+          "ticker": "SPCX",
+          "company": "SpaceX",
+          "shares": 1.6,
+          "avg_price": 159.894375,
+          "premarket_mark": 129.51,
+          "prior_close": 132.01,
+          "gap_pct": -1.89,
+          "market_value_usd": 207.22,
+          "nav_pct": 6.23,
+          "cost_basis_usd": 255.83,
+          "unrealized_pnl_usd": -48.61,
+          "daily_pnl_usd": -4,
+          "catalyst": {
+            "name": "Lockup supply schedule and $25B IG bond",
+            "bond": "Five tranches senior unsecured, coupons 5.35%-6.65%, maturities 2031-2056, demand up to $89B, refinanced $20B bridge loan (priced about 2026-06-23, per MarketWatch-syndicated report).",
+            "lockup_timeline": {
+              "2026-08-06": "First large unlock, about 911.5M shares eligible (already passed; reported by Axios)",
+              "2026-09-24": "Tranche reported at about 328M shares (one source, unverified)",
+              "2026-12-08": "About 800M shares reported to unlock (Motley Fool, secondary; not confirmed in any filing found)",
+              "2027-06-14": "About 6.4B shares eligible, incl. CEO holdings (one source)"
+            },
+            "note": "Prior log's 'first tranche late Jul/early Aug' is stale: that unlock has already occurred. Sources conflict on schedule; verify against S-1 / 8-K before relying on any date."
+          },
+          "risk_flag": "WATCH - within cap; lockup supply overhang; possible Dec 8 unlock to verify"
+        },
+        {
+          "ticker": "ANT",
+          "company": "Anthropic, PBC",
+          "shares": 1,
+          "avg_price": 101,
+          "premarket_mark": 123.08,
+          "prior_close": 126,
+          "gap_pct": -2.32,
+          "market_value_usd": 123.08,
+          "nav_pct": 3.7,
+          "cost_basis_usd": 101,
+          "unrealized_pnl_usd": 22.08,
+          "daily_pnl_usd": -2.92,
+          "catalyst": {
+            "name": "Nasdaq-100 inclusion (Fast Entry, annual December reconstitution)",
+            "date": "2026-12-21, before market open (Nasdaq announcement 2026-12-03)",
+            "flow_estimate": "About 12.7B USD passive buying per J.P. Morgan estimate (secondary press)",
+            "other": "One source references a possible Dec 15 share unlock (unverified)"
+          },
+          "risk_flag": "OK - 3.7% NAV, below 35% cap; above 2% target so no add sizing"
+        }
+      ],
+      "strategy": {
+        "SLS": {
+          "A_levels": "Prev close 18.08; premarket 18.35 (+1.49%); cost 12.45 (+47.4% on cost); open/high/low/VWAP not available from feed",
+          "B_catalyst_playbook": "Binary readout already happened (positive topline 2026-11-17). Next event: FDA alignment and BLA 1H27. Thesis now event-light; risk is FDA feedback and the p=0.035 / no-CI quality question. No further binary catalyst in the near window.",
+          "C_risk_sizing": "61.2% NAV, 35% trim threshold breached. Trim about 47.6 sh (about 48 sh, about 880 USD) to reach 35% NAV at 18.35. Remaining 63 sh about 1,157 USD.",
+          "D_trade_idea": "Sentiment +0.6 (positive topline with caveats). Setup: gap-and-hold above prev close. Action: rule-based TRIM of about 48 sh into strength; hold remainder. Decision for owner: the rule trim is mechanical; the alternative is holding the overweight with an explicit override note."
+        },
+        "SPCX": {
+          "A_levels": "Prev close 132.01; premarket 129.51 (-1.89%); cost 159.89 (-19.0% on cost)",
+          "B_catalyst_playbook": "Supply overhang from lockup tranches (Dec 8 reported, unverified; 2027 larger). Bond is IG-priced and oversubscribed, so no credit-stress signal found.",
+          "C_risk_sizing": "6.2% NAV, within cap. Position value 207 USD is above the 2% target (66.5 USD), so no add.",
+          "D_trade_idea": "Sentiment -0.3 (supply-driven). Setup: fade rallies into unlock dates; no add. Action: HOLD, no order."
+        },
+        "ANT": {
+          "A_levels": "Prev close 126.00; premarket 123.08 (-2.32%); cost 101 (+21.8% on cost)",
+          "B_catalyst_playbook": "Nasdaq-100 inclusion 2026-12-21 (about 14 days out). Index-buying event; inclusions are often front-run, so the setup can be weaker on the day itself. Possible Dec 15 unlock (unverified).",
+          "C_risk_sizing": "3.7% NAV, within cap; below 2% target is not triggered (above it). No add.",
+          "D_trade_idea": "Sentiment +0.4 (index-inclusion flow). Setup: hold into inclusion; watch Dec 15 supply. Action: HOLD, no order."
+        }
+      },
+      "scorecard_live_only": {
+        "cost_basis_usd": 1738.81,
+        "market_value_usd": 2367.15,
+        "unrealized_pnl_usd": 628.34,
+        "return_on_cost_pct": 36.1,
+        "note": "Compounding vs prior log not computed: prior log NAV (EUR 1107.73) and positions do not reconcile with live account."
+      },
+      "flags": [
+        "RECONCILIATION: live account does not match the 2026-07-11 log entry. Owner must confirm account and history.",
+        "CONCENTRATION: SLS at 61.2% NAV vs 35% threshold. Rule-based trim about 48 sh.",
+        "CATALYST UPDATE: SLS REGAL topline reported positive on 2026-11-17; prior 'pending readout' framing is stale.",
+        "SPCX: Aug 6 unlock already passed; Dec 8 unlock reported by a secondary source only; verify in filings.",
+        "ANT: Nasdaq-100 inclusion Dec 21 (multiple outlets); sizing is fine.",
+        "CASH: about 879 EUR (about 955 USD) in cash including CZK 20000; prior log's 'zero cash' is not current.",
+        "DATA GAP: no futures data found for 2026-12-07 premarket; latest found is 2026-12-04 (NQ -2.5%, ES -1.16%). Not verified for today.",
+        "DATA GAP: SLS IR site unreachable; positive topline is from search-indexed reporting."
+      ],
+      "trades_placed": 0,
+      "order_actions": "NONE. Read-only routine. No orders, modifications or queued instructions."
     }
   ]
 }
