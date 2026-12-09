@@ -1,7 +1,7 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-12-09",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
@@ -66,6 +66,130 @@
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
       ]
+    },
+    {
+      "timestamp": "2026-12-09",
+      "read_only": true,
+      "orders_placed": 0,
+      "data_sources": {
+        "ibkr_positions": "get_account_positions",
+        "ibkr_summary": "get_account_summary",
+        "ibkr_balances": "get_account_balances",
+        "ibkr_orders": "get_account_orders show_completed=true (none)",
+        "ibkr_quotes": "get_price_snapshot",
+        "script": "scripts/premarket-research.js (stdin from live IBKR data)"
+      },
+      "account": {
+        "base_currency": "EUR",
+        "net_liquidation_eur": 2863.57,
+        "net_liquidation_usd_balance": 2202.538,
+        "eur_cash": 17.41,
+        "usd_cash": 45.93,
+        "czk_cash": 20000,
+        "available_funds_eur": 877.96,
+        "gross_position_value_eur": 1985.6,
+        "leverage": "0.69",
+        "unrealized_pnl_usd": 416.33,
+        "daily_pnl_usd": -31.56,
+        "margin_used": false,
+        "nav_usd_used_for_sizing": 2202.538
+      },
+      "positions": [
+        {
+          "ticker": "SLS",
+          "company": "SELLAS Life Sciences Group",
+          "shares": 111,
+          "avg_price": 12.45024144,
+          "mark_price": 16.4699993,
+          "prior_close": null,
+          "prior_close_note": "not returned by IBKR snapshot",
+          "day_change_pct": -1.32,
+          "market_value": 1828.17,
+          "nav_pct": 83,
+          "unrealized_pnl": 446.19,
+          "daily_pnl": -25.53,
+          "since_last_run_pct": 29.08,
+          "catalyst": {
+            "name": "REGAL Phase 3 (Galinpepimut-S, AML) topline",
+            "status": "80th event reached (SELLAS PR 2026-10-28); database lock, unblind and primary-endpoint analysis to follow; company guided topline this quarter (by end Dec 2026)",
+            "days_to_catalyst": "0-21 (guided by 2026-12-31)",
+            "source": "https://www.globenewswire.com/news-release/2026/10/28/3390187/0/en/index.html"
+          },
+          "news_sentiment": "mixed/unverified",
+          "news_notes": "Nov 18 2026 8-K: underwriting for 11,538,462 shares at $13.00 (JPM/TD, S-3 shelf). Current mark $16.47 is above that offering price; reason for gap not verified. Finviz sidebar headline 'Positive Pivotal Phase 3 REGAL Trial Data' could not be confirmed as a results release.",
+          "risk_flag": "OVER_CONCENTRATED 83% NAV vs 35% trim threshold; binary readout imminent",
+          "trim_shares_to_35pct": 64.19,
+          "two_pct_nav_reference_usd": 44.05,
+          "setup": "Binary event pending. Trim-to-35% is the risk-rule target; a readout gap can move the whole account materially."
+        },
+        {
+          "ticker": "SPCX",
+          "company": "Space Exploration Technologies (SpaceX)",
+          "shares": 1.6,
+          "avg_price": 159.894375,
+          "mark_price": 132.16999815,
+          "prior_close": 135.12,
+          "day_change_pct": -2.15,
+          "gap_pct": -2.18,
+          "market_value": 211.47,
+          "nav_pct": 9.6,
+          "unrealized_pnl": -44.36,
+          "daily_pnl": -4.73,
+          "since_last_run_pct": -9.42,
+          "catalyst": {
+            "name": "Staggered IPO lockup / unlock schedule; Dec 2026 status unverified",
+            "status": "Sources conflict on dates. Prior log stated full lockup expiry Dec 8 2026 (low-reliability source). SEC 8-K dated 2026-12-07 exists but its content could not be read from search excerpt.",
+            "source": "https://www.sec.gov/Archives/edgar/data/0001181412/000162828026077534/spcx-20261207.htm"
+          },
+          "news_sentiment": "negative-leaning (unlock supply; $25B bond raised leverage)",
+          "risk_flag": "WATCH - 9.6% NAV, within cap",
+          "setup": "Read the Dec 7 8-K before any decision; confirm lockup dates from primary filing."
+        },
+        {
+          "ticker": "ANT",
+          "company": "UNVERIFIED - issuer not identified",
+          "shares": 1,
+          "avg_price": 101,
+          "mark_price": 115.5,
+          "prior_close": null,
+          "day_change_pct": -0.94,
+          "market_value": 115.5,
+          "nav_pct": 5.24,
+          "unrealized_pnl": 14.5,
+          "daily_pnl": -1.3,
+          "catalyst": {
+            "name": "none identified",
+            "status": "Search for ANT returned only unrelated results (Anteros Metals on CSE, Autonomi token, private Antimatter). Confirm IBKR contract conid 943990769 issuer before relying on this line.",
+            "source": null
+          },
+          "news_sentiment": "unknown",
+          "risk_flag": "UNIDENTIFIED HOLDING - verify contract",
+          "setup": "No catalyst basis. Hold/no-action until identified."
+        }
+      ],
+      "flags": [
+        "SLS at 83% NAV (IBKR) vs 35% trim threshold - far above the prior log (69.8%). REGAL topline guided for this quarter; a single readout can move the account materially either way.",
+        "Stored log dated 2026-07-11 and holdings differed from live IBKR (SLS 69 to 111 sh, SPCX 2.6 to 1.6 sh, ANT new). No orders found in IBKR, so the source of the change is unknown; reconcile before relying on cost basis.",
+        "ANT holding issuer unidentified (search found no matching listed company).",
+        "SPCX: Dec 7 2026 8-K unread; prior log lockup date (Dec 8) sourced from a low-reliability post.",
+        "SLS Nov 18 2026 $13.00 underwriting (11.5M shares) is a dilution event on record.",
+        "CING: no CING position in IBKR account; CING search skipped.",
+        "Premarket futures for 2026-12-09 not found in search; no live futures quote obtained."
+      ],
+      "scorecard": {
+        "prior_run_2026_07_11": {
+          "nav_eur": 1107.73,
+          "nav_usd": 1261.21,
+          "unrealized_pnl_usd": -172.41,
+          "positions": 2
+        },
+        "this_run_2026_12_09": {
+          "nav_eur": 2863.57,
+          "unrealized_pnl_usd": 416.33,
+          "positions": 3
+        },
+        "note": "NAV change includes any deposits/withdrawals and share purchases not visible in this session; not attributable to strategy without transaction history."
+      }
     }
   ]
 }
