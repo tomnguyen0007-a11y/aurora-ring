@@ -1,7 +1,7 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-12-10",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
@@ -66,6 +66,110 @@
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
       ]
+    },
+    {
+      "timestamp": "2026-12-10",
+      "source": "IBKR read-only tools + scripts/premarket-research.js (stdin); news via WebSearch",
+      "account": {
+        "base_currency": "EUR",
+        "net_liquidation_eur": 2971.18,
+        "nav_usd_used_for_sizing": 3229.4,
+        "cash_eur": 712.71,
+        "stock_market_value_usd": 2460.85,
+        "unrealized_pnl_usd": 542.84,
+        "daily_pnl_usd": -10.39,
+        "leverage": "0.76",
+        "margin_used": false
+      },
+      "positions": [
+        {
+          "ticker": "SLS",
+          "company": "SELLAS Life Sciences Group",
+          "shares": 121,
+          "avg_price": 12.9022876,
+          "mark_price": 17.5,
+          "prior_close": 17.62,
+          "gap_pct": -0.68,
+          "since_last_run_pct": 37.15,
+          "market_value": 2117.5,
+          "nav_pct": 65.57,
+          "unrealized_pnl": 556.3232,
+          "daily_pnl": -14.52,
+          "catalyst": {
+            "name": "REGAL Phase 3 (Galinpepimut-S, AML) final analysis",
+            "status": "80th event reached 2026-10-28 (GlobeNewswire); database lock + unblinding underway; company guided preliminary topline within the quarter. No topline found in search as of run.",
+            "next_check": "Topline PR / 8-K; check EDGAR for Dec 2026 8-K (none found in search)"
+          },
+          "risk": {
+            "over_35pct_nav": true,
+            "trim_shares_to_reach_35pct": 56.41,
+            "two_pct_nav_target_value_usd": 64.59
+          },
+          "sentiment_score": "neutral-binary (-/+ outcome unknown)",
+          "setup": "HOLD-BUT-TRIM-CANDIDATE: binary readout could move the position +/-50%+ overnight; 65.6% NAV breaches 35% cap"
+        },
+        {
+          "ticker": "SPCX",
+          "company": "SpaceX",
+          "shares": 1.6,
+          "avg_price": 159.894375,
+          "mark_price": 139.05000305,
+          "prior_close": 137.98,
+          "gap_pct": 0.78,
+          "since_last_run_pct": -4.71,
+          "market_value": 222.48000488,
+          "nav_pct": 6.89,
+          "unrealized_pnl": -33.35099512,
+          "daily_pnl": 1.71200488,
+          "catalyst": {
+            "name": "Staggered IPO lockup + $25B senior unsecured bond (priced Jul 2026)",
+            "status": "Reports conflict on first unlock date (Aug 6 vs Sep 24). Bond longest series reportedly 90.7c; spread widened 175->231bp per one source.",
+            "next_check": "Confirm unlock schedule in SEC filings; bond spread"
+          },
+          "risk": {
+            "over_35pct_nav": false,
+            "trim_shares_to_reach_35pct": 0,
+            "two_pct_nav_target_value_usd": 64.59
+          },
+          "sentiment_score": "negative-leaning (credit spread widening, unlock supply)",
+          "setup": "HOLD / no add: small position, supply overhang"
+        },
+        {
+          "ticker": "ANT",
+          "company": "Anthropic-named ticker in IBKR (ANT) - identity not verified; WebSearch results mostly referenced other companies",
+          "shares": 1,
+          "avg_price": 101,
+          "mark_price": 120.8899994,
+          "prior_close": 118.47,
+          "gap_pct": 2.04,
+          "since_last_run_pct": null,
+          "market_value": 120.8899994,
+          "nav_pct": 3.74,
+          "unrealized_pnl": 19.8899994,
+          "daily_pnl": 2.4199994,
+          "catalyst": {
+            "name": "None dated found",
+            "status": "Baird Outperform PT 125 (per search); Dec-quarter earnings date unconfirmed",
+            "next_check": "Confirm ticker/issuer identity in IBKR contract details"
+          },
+          "risk": {
+            "over_35pct_nav": false,
+            "trim_shares_to_reach_35pct": 0,
+            "two_pct_nav_target_value_usd": 64.59
+          },
+          "sentiment_score": "mildly positive (analyst view only)",
+          "setup": "HOLD; not new in log - first recorded this run"
+        }
+      ],
+      "flags": [
+        "SLS = 65.6% of NAV vs 35% single-name trim threshold (script: trim ~56 shares to reach 35%). Binary readout pending.",
+        "Holdings mismatch vs prior log (2026-07-11): log SLS 69 sh / SPCX 2.6 sh / no ANT; IBKR now SLS 121 / SPCX 1.6 / ANT 1. Log was NOT reconciled - treat IBKR as source of truth.",
+        "NAV basis: prior log used USD 1261; live EUR 2971 (~USD 3229). Sizing uses live figure.",
+        "Script run first attempt failed (no stdin). Rerun with live JSON input succeeded.",
+        "No December 2026 SLS 8-K found; no premarket futures print found for 2026-12-10.",
+        "CING: not held - no action."
+      ],
+      "read_only_guarantee": "No orders placed, modified or queued."
     }
   ]
 }
