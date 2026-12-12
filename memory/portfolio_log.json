@@ -1,7 +1,7 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-12-12",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
@@ -66,6 +66,135 @@
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
       ]
+    },
+    {
+      "timestamp": "2026-12-12",
+      "source": "IBKR live (get_account_positions, get_account_summary, get_account_balances, get_price_snapshot) + premarket-research.js",
+      "data_quality_flags": [
+        "Live IBKR holdings do NOT match the 2026-07-11 log: SLS 131 sh (log 69), SPCX 1.6 sh (log 2.6), ANT 1 sh (new, not in log). Log cost bases (SLS 14.33, SPCX 171.12) also differ from IBKR (13.27, 159.89).",
+        "IBKR base currency is EUR. NAV converted to USD at 0.9271933 (2902.02 EUR / 0.9271933 = 3130.0 USD).",
+        "No 2026-12-12 premarket futures data found; search returned 2025 and older material. Not used.",
+        "ANT ticker could not be mapped to a company with confidence (search returned Anteros Metals CSE, Antimony Resources ASX, Antaria 2014 filings). Identity must be confirmed before any thesis.",
+        "Overnight news for SLS includes an unverified Finviz headline reporting positive REGAL data (around Nov 17 2026). Not confirmed by a primary source.",
+        "Cash: CZK 13,012 (about EUR 531) and EUR 16.47 sit outside the 547.89 EUR available-funds figure; reconcile."
+      ],
+      "account": {
+        "base_currency": "EUR",
+        "net_liquidation_eur": 2902.02,
+        "nav_usd_equiv": 3130,
+        "stock_market_value_eur": 2354.13,
+        "available_funds_eur": 547.89,
+        "leverage": "0.81",
+        "margin_used": false,
+        "unrealized_pnl_usd_approx": 452.04,
+        "cost_basis_usd_approx": 2094.8,
+        "cost_basis_return_pct_approx": 21.6,
+        "open_orders": 0
+      },
+      "positions": [
+        {
+          "ticker": "SLS",
+          "company": "SELLAS Life Sciences Group",
+          "shares": 131,
+          "avg_price": 13.267,
+          "mark_price": 16.75,
+          "prior_close": 16.77,
+          "day_change_pct": -0.12,
+          "since_last_log_pct": 31.27,
+          "market_value_usd": 2194.25,
+          "nav_pct": 70.1,
+          "unrealized_pnl_usd": 456.27,
+          "daily_pnl_usd": -2.62,
+          "catalyst": {
+            "name": "Phase 3 REGAL (Galinpepimut-S, AML) final analysis",
+            "status": "80th event reached (announced Oct 28 2026); final analysis, database lock and unblinding under way; company guided to preliminary topline primary-endpoint results in Q4 2026. The prior log text (78 of 80 events) is stale.",
+            "next_check": "SELLAS IR / GlobeNewswire for topline PR; verify the unconfirmed ~Nov 17 positive-data headline"
+          },
+          "risk": {
+            "over_35pct_nav": true,
+            "trim_shares_to_reach_35pct": 65.6,
+            "two_pct_nav_target_usd": 62.6
+          },
+          "flag": "OVER_CONCENTRATED - 70.1% of NAV with binary topline pending. Trim-to-35% would sell about 66 shares. Recommendation only; no order placed."
+        },
+        {
+          "ticker": "SPCX",
+          "company": "SpaceX",
+          "shares": 1.6,
+          "avg_price": 159.89,
+          "mark_price": 144.56,
+          "prior_close": 139.22,
+          "day_change_pct": 3.84,
+          "since_last_log_pct": -0.93,
+          "market_value_usd": 231.3,
+          "nav_pct": 7.39,
+          "unrealized_pnl_usd": -24.54,
+          "daily_pnl_usd": 8.54,
+          "catalyst": {
+            "name": "IPO lockup schedule plus $25B senior unsecured bond (priced late Jun 2026)",
+            "status": "Staggered lockup: first insider tranche expected after Q2 2026 earnings (sources give roughly Aug 6 to mid-Aug). Musk shares locked about 366 days from IPO. Secondary sources conflict on tranche sizes; verify against prospectus and 8-K.",
+            "next_check": "Q2 2026 earnings date announcement; 424B / 8-K for lockup terms"
+          },
+          "risk": {
+            "over_35pct_nav": false,
+            "trim_shares_to_reach_35pct": 0,
+            "two_pct_nav_target_usd": 62.6
+          },
+          "flag": "WATCH - within cap; lockup supply event ahead. The log's Dec 8 2026 full-expiry date conflicts with the Musk 366-day lock; treat as unverified."
+        },
+        {
+          "ticker": "ANT",
+          "company": "UNCONFIRMED",
+          "shares": 1,
+          "avg_price": 101,
+          "mark_price": 121.31,
+          "prior_close": 116.2,
+          "day_change_pct": 4.4,
+          "since_last_log_pct": null,
+          "market_value_usd": 121.31,
+          "nav_pct": 3.88,
+          "unrealized_pnl_usd": 20.31,
+          "daily_pnl_usd": 5.11,
+          "catalyst": {
+            "name": "None confirmed",
+            "status": "Ticker mapping unresolved",
+            "next_check": "Confirm exchange and company in IBKR contract details"
+          },
+          "risk": {
+            "over_35pct_nav": false,
+            "trim_shares_to_reach_35pct": 0,
+            "two_pct_nav_target_usd": 62.6
+          },
+          "flag": "IDENTITY UNCONFIRMED - no thesis can be scored until the company is confirmed."
+        }
+      ],
+      "trade_ideas_research_only": [
+        {
+          "ticker": "SLS",
+          "sentiment_score": 0,
+          "setup": "HOLD into binary readout; the 35% concentration rule is the main action item (research only)",
+          "note": "Concentration, not news, is the dominant issue."
+        },
+        {
+          "ticker": "SPCX",
+          "sentiment_score": -1,
+          "setup": "HOLD, no add; watch lockup-week supply and the Q2 earnings date",
+          "note": "Bond demand was strong; the equity overhang is the risk."
+        },
+        {
+          "ticker": "ANT",
+          "sentiment_score": 0,
+          "setup": "No view until identified",
+          "note": "Up 4.4% on the day with no confirmed catalyst."
+        }
+      ],
+      "flags": [
+        "SLS at 70.1% of NAV, about double the 35% trim threshold, going into a binary topline readout.",
+        "Live holdings differ materially from the last logged run; the log has been stale since 2026-07-11.",
+        "ANT identity unresolved.",
+        "No primary-source confirmation for the reported positive SLS data headline."
+      ],
+      "summary_note": "Read-only. No orders placed, modified or queued."
     }
   ]
 }
