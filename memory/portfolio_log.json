@@ -1,7 +1,7 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-12-14",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
@@ -66,6 +66,110 @@
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
       ]
+    },
+    {
+      "timestamp": "2026-12-14",
+      "source": "IBKR MCP (get_account_summary, get_account_positions, get_account_balances, get_price_snapshot) + scripts/premarket-research.js + WebSearch",
+      "account": {
+        "base_currency": "EUR",
+        "net_liquidation_eur": 2916.35,
+        "nav_usd_equiv": 3137.3,
+        "gross_position_value_eur": 2368.8,
+        "cash_eur": 547.56,
+        "cash_detail": "CZK 13,012.17 (~EUR 531.6) + EUR 16.47; USD cash 0",
+        "unrealized_pnl_eur_base": 409.15,
+        "leverage": "0.81",
+        "margin_used": false,
+        "open_orders": 0,
+        "note_vs_prior_log": "Position set changed since 2026-07-11 (SLS 69->131 sh, SPCX 2.6->1.6 sh, ANT 1 sh added). Balances USD stock value 2548.26 vs positions-sum 2529.22 (USD 19 gap, unexplained)."
+      },
+      "positions": [
+        {
+          "ticker": "SLS",
+          "company": "SELLAS Life Sciences Group",
+          "shares": 131,
+          "avg_price": 13.267,
+          "mark_price": 16.65,
+          "prior_close": 16.56,
+          "gap_pct": 0.54,
+          "last_run_mark": 12.76,
+          "since_last_run_pct": 30.49,
+          "market_value_usd": 2181.15,
+          "nav_pct": 69.52,
+          "unrealized_pnl_usd": 443.17,
+          "daily_pnl_usd": 11.79,
+          "trim_shares_to_35pct": 65.05,
+          "catalyst": {
+            "name": "REGAL Phase 3 (Galinpepimut-S, AML) final analysis",
+            "status": "80th event reached 2026-10-28; database lock + unblinding underway; topline primary endpoint (OS) guided Q4 2026; BLA path contingent on result; no FDA filing/decision found",
+            "days_to_catalyst_est": "<=17 (if reported by 2026-12-31)"
+          },
+          "news_sentiment_score": 0,
+          "news_summary": "No topline yet. Binary readout imminent; no thesis-breaking news found. Unverified LinkedIn commentary only."
+        },
+        {
+          "ticker": "SPCX",
+          "company": "SpaceX",
+          "shares": 1.6,
+          "avg_price": 159.894,
+          "mark_price": 144.1,
+          "prior_close": 144.76,
+          "gap_pct": -0.46,
+          "last_run_mark": 145.92,
+          "since_last_run_pct": -1.25,
+          "market_value_usd": 230.56,
+          "nav_pct": 7.35,
+          "unrealized_pnl_usd": -25.27,
+          "daily_pnl_usd": -1.06,
+          "trim_shares_to_35pct": 0,
+          "catalyst": {
+            "name": "Staggered IPO lockup",
+            "status": "Tranches released Aug 6 (~911.5M sh), Aug 20 (~319M), late Sep (~328M); next ~351.9M after Q4 results (date not announced); Musk ~6.4B sh on 2027-06-12. Prior log statement that full lockup expired 2026-12-08 is NOT supported by these sources.",
+            "days_to_catalyst_est": "unknown (Q4 earnings date TBA)"
+          },
+          "news_sentiment_score": -0.2,
+          "news_summary": "Ongoing supply overhang; Dec 8 close $135.13 (per source), now $144.10. No bond news found in search."
+        },
+        {
+          "ticker": "ANT",
+          "company": "Anthropic PBC (Class A)",
+          "shares": 1,
+          "avg_price": 101,
+          "mark_price": 117.51,
+          "prior_close": 121.64,
+          "gap_pct": -3.4,
+          "last_run_mark": null,
+          "since_last_run_pct": null,
+          "market_value_usd": 117.51,
+          "nav_pct": 3.75,
+          "unrealized_pnl_usd": 16.51,
+          "daily_pnl_usd": -4.13,
+          "trim_shares_to_35pct": 0,
+          "catalyst": {
+            "name": "Post-IPO (listed Nasdaq 2026-11-19)",
+            "status": "No confirmed earnings date found; Dec-qtr EPS consensus ~0.05; sources conflict on price ($126.00 Dec 4 vs $91.88)",
+            "days_to_catalyst_est": "unknown"
+          },
+          "news_sentiment_score": 0,
+          "news_summary": "Prior close derived from IBKR change field (-3.92). Price-source conflict noted; verify live quote."
+        }
+      ],
+      "premarket_futures": "Not found for 2026-12-14 in search. Last match: 2026-12-08 SPY premarket +0.27%.",
+      "flags": [
+        "SLS at 69.5% NAV vs 35% trim threshold; topline readout guided Q4 2026 (binary).",
+        "Trim to 35% NAV = sell ~65 SLS shares (~USD 1,082) — recommendation only, not placed.",
+        "SPCX lockup schedule in log (full expiry 2026-12-08) conflicts with sources; ~351.9M share tranche still pending.",
+        "ANT price sources conflict; verify before any decision.",
+        "Position set differs from 2026-07-11 log; a holdings change occurred between runs and is not explained in the data here.",
+        "Premarket futures for today not retrievable from search."
+      ],
+      "compounding_scorecard": {
+        "nav_eur_2026_07_11": 1107.73,
+        "nav_eur_2026_12_14": 2916.35,
+        "multiple": 2.63,
+        "caveat": "Deposits/withdrawals between runs unknown; multiple is not a return figure."
+      },
+      "no_trades_placed": true
     }
   ]
 }
