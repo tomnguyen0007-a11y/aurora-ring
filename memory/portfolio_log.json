@@ -1,13 +1,13 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-12-15",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
       "add_size_nav_target_pct": 2
     },
-    "notes": "Read-only research log. No trades are ever placed by this routine."
+    "notes": "Read-only research log. No trades are ever placed by this routine. NAV in USD derived as base-EUR net liquidation / 0.93091465 (IBKR EUR-per-USD rate)."
   },
   "runs": [
     {
@@ -65,6 +65,109 @@
         "SLS at 69.8% of NAV is nearly double the 35% single-name trim threshold, in a pre-binary-catalyst biotech with no news that breaks the thesis but no catalyst confirmation either.",
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
+      ]
+    },
+    {
+      "timestamp": "2026-12-15",
+      "source": "IBKR live pull (get_account_summary, get_account_positions, get_account_balances, get_price_snapshot, get_account_trades DAYS_90) + scripts/premarket-research.js + WebSearch",
+      "account": {
+        "base_currency": "EUR",
+        "net_liquidation_base_eur": 2624.75,
+        "net_liquidation_usd_derived": 2819.54,
+        "stock_market_value_usd": 2445.66,
+        "stock_market_value_base_eur": 2276.70,
+        "cash_base_eur": 348.05,
+        "cash_czk": 8145.82,
+        "cash_eur": 15.53,
+        "cash_usd": 0,
+        "unrealized_pnl_base_eur": 127.18,
+        "leverage": "0.87",
+        "margin_used": false,
+        "reconciliation_note": "Net liquidation (2624.75 EUR) equals stock value plus base cash; CZK 8,145.82 (~EUR 333) and EUR 15.53 balances do not appear in it. Verify in IBKR before using NAV for sizing."
+      },
+      "positions": [
+        {
+          "ticker": "SLS",
+          "company": "SELLAS Life Sciences Group",
+          "shares": 146,
+          "avg_price": 13.37124589,
+          "mark_price": 14.30,
+          "prior_close": 14.155,
+          "gap_pct": 1.02,
+          "since_last_run_pct": 12.07,
+          "market_value_usd": 2087.80,
+          "nav_pct": 74.05,
+          "unrealized_pnl_usd": 135.60,
+          "daily_pnl_usd": 21.17,
+          "trim_shares_to_35pct": 76.99,
+          "two_pct_nav_target_usd": 56.39,
+          "catalyst": {
+            "name": "REGAL Phase 3 (galinpepimut-S, AML) final analysis",
+            "status": "80th event reached (company announced late Oct 2026; one aggregator dates it Sep 25, unverified). Database lock/unblind underway. Preliminary topline guided Q4 2026, no exact date. Stock fell up to ~18% on the 80th-event news.",
+            "days_to_catalyst": "<=15 (guided Q4 2026, i.e. by Dec 31)",
+            "next_check": "SELLAS IR news page / 8-K for topline"
+          },
+          "risk_flag": "OVER_CONCENTRATED - 74.1% of NAV vs 35% trim threshold; binary readout inside guided Q4 window"
+        },
+        {
+          "ticker": "SPCX",
+          "company": "Space Exploration Technologies (SpaceX)",
+          "shares": 1.6,
+          "avg_price": 159.894375,
+          "mark_price": 145.87,
+          "prior_close": 146.95,
+          "gap_pct": -0.73,
+          "since_last_run_pct": -0.03,
+          "market_value_usd": 233.40,
+          "nav_pct": 8.28,
+          "unrealized_pnl_usd": -22.44,
+          "daily_pnl_usd": -1.72,
+          "trim_shares_to_35pct": 0,
+          "two_pct_nav_target_usd": 56.39,
+          "catalyst": {
+            "name": "IPO lockup schedule / Q4 earnings",
+            "status": "Standard 180-day lockup ended Dec 8 2026 per multiple trackers. Q3 earnings unlock was ~Oct 22. Next earnings and unlock dates UNCONFIRMED (sources conflict: Jan 19 2027 / Mar 18 2027). No December bond news found.",
+            "next_check": "SpaceX filings / IR for Q4 earnings date"
+          },
+          "risk_flag": "WITHIN_CAP - 8.3% of NAV"
+        },
+        {
+          "ticker": "ANT",
+          "company": "Anthropic PBC Class A",
+          "shares": 1,
+          "avg_price": 101,
+          "mark_price": 124.03,
+          "prior_close": 123.21,
+          "gap_pct": 0.67,
+          "since_last_run_pct": null,
+          "market_value_usd": 124.03,
+          "nav_pct": 4.40,
+          "unrealized_pnl_usd": 23.03,
+          "daily_pnl_usd": 0.82,
+          "trim_shares_to_35pct": 0,
+          "two_pct_nav_target_usd": 56.39,
+          "catalyst": null,
+          "risk_flag": "NEW_SINCE_LAST_LOG - bought 1 @ 100 on 2026-11-19; not in 2026-07-11 log"
+        }
+      ],
+      "trades_last_90d_summary": [
+        "SLS: net buying Nov 6 - Dec 14 2026 (roughly 20 fills, prices 7.70 to 20.31); last buy 15 sh @ 14.215 on Dec 14",
+        "SLS: partial sells Nov 9-19 (realized P&L approx -$52 to +$102 per fill)",
+        "SPCX: sold 1 @ 140.62 on Nov 13 (realized -49.47)",
+        "ANT: bought 1 @ 100 on Nov 19",
+        "Open orders: none"
+      ],
+      "market_context": {
+        "sp500_futures_premarket": "indicative +0.2% to +0.6% (sources conflict; no clean Dec 15 reading)",
+        "prior_week": "S&P 500 -3.2%, Nasdaq Composite -2.5%"
+      },
+      "flags": [
+        "CRITICAL: SLS is 74.1% of NAV (more than 2x the 35% trim threshold) ahead of a binary Phase 3 readout guided for Q4 2026. A 50% drop on failure would cost about $1,044, or about 37% of NAV.",
+        "DATA: The 2026-07-11 log was stale. Positions have changed (SLS 69 -> 146 sh, SPCX 2.6 -> 1.6 sh, ANT new). Prior entries were not updated, so the SLS catalyst status is revised here.",
+        "RECONCILIATION: Base NAV (EUR 2,624.75) appears to exclude CZK 8,145.82 and EUR 15.53 cash. Possible understatement of about EUR 348 (~13%). Verify in IBKR.",
+        "Zero USD cash; EUR 348 cash is the only dry powder and is not a reason to add to SLS.",
+        "CING is not held; not researched.",
+        "No trades placed. READ-ONLY routine."
       ]
     }
   ]
