@@ -1,7 +1,7 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-12-18",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
@@ -66,6 +66,127 @@
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
       ]
+    },
+    {
+      "timestamp": "2026-12-18",
+      "source": "IBKR read-only pull 2026-12-18 ~11:00 UTC; trades reconciled via get_account_trades YTD (SLS 146, SPCX 1.6, ANT 1 net = current positions)",
+      "account": {
+        "nav_eur_base": 2260.32,
+        "nav_usd_equiv": 2422.2,
+        "usd_fx_eur_per_usd": 0.93305,
+        "cash_eur_base": 347.97,
+        "invested_eur": 1912.36,
+        "cash_pct_nav": 15.4,
+        "margin_used": false,
+        "initial_margin": 0,
+        "maintenance_margin": 0,
+        "leverage": "0.85"
+      },
+      "positions": [
+        {
+          "ticker": "SLS",
+          "company": "SELLAS Life Sciences Group",
+          "shares": 146,
+          "avg_price": 13.37,
+          "mark_price": 11.37,
+          "prior_close": 11.46,
+          "open_high_low": "unavailable (feed returned 0)",
+          "gap_pct": -0.79,
+          "since_last_run_pct": -10.89,
+          "market_value_usd": 1660.02,
+          "nav_pct": 68.53,
+          "unrealized_pnl_usd": -292.18,
+          "daily_pnl_usd": -13.14,
+          "risk": {
+            "over_35pct_nav": true,
+            "trim_shares_to_35pct": 71.44,
+            "two_pct_nav_target_usd": 48.44
+          },
+          "catalyst": {
+            "name": "REGAL Phase 3 (galinpepimut-S, AML)",
+            "status": "Topline reported 2026-11-17 per trade-press (cancernetwork, drug-dev, rttnews, biopharminternational): OS HR 0.59, p=0.035, median OS 24.0 vs 14.7 mo. Primary 8-K not directly retrieved - VERIFY. Prior log's 'pending 80th event / 2H26 topline' is superseded.",
+            "follow_on": "BLA prep; FDA discussions and BLA submission targeted 1H 2027",
+            "overhang": "$150M offering (11.54M sh @ $13) priced 2026-11-19; stock now below offering price. Dec decline cited: Hold downgrade, Russell growth removal, insider 10b5-1 sales (secondary sources, unverified)."
+          },
+          "news_sentiment": "mixed-negative (post-offering supply, de-rating); clinical result positive",
+          "setup": "Hold/trim: rule breach stands (68.5% vs 35%). Plan: staged trim toward 35% NAV (~71 sh / ~$812) at Tom's discretion. No add: concentration rule prohibits it.",
+          "risk_flag": "OVER_CONCENTRATED - 68.5% NAV vs 35% cap"
+        },
+        {
+          "ticker": "SPCX",
+          "company": "Space Exploration Technologies (SpaceX), Nasdaq: SPCX",
+          "shares": 1.6,
+          "avg_price": 159.89,
+          "mark_price": 151.94,
+          "prior_close": 152.41,
+          "open_high_low": "unavailable (feed returned 0)",
+          "gap_pct": -0.31,
+          "since_last_run_pct": 4.13,
+          "market_value_usd": 243.1,
+          "nav_pct": 10.04,
+          "unrealized_pnl_usd": -12.73,
+          "daily_pnl_usd": -0.75,
+          "risk": {
+            "over_35pct_nav": false,
+            "trim_shares_to_35pct": 0,
+            "two_pct_nav_target_usd": 48.44
+          },
+          "catalyst": {
+            "name": "Lockup / supply schedule and debt",
+            "status": "Staggered lockup: first tranche ~Aug 6 2026; trade press says lockup expiry ~Dec 8 2026. Prior log's late-Jul/early-Aug first-unlock timeline is stale. 10-Q (Sep 30) shows $38.0B scheduled debt principal; June 2026 $25B SpaceX Notes issuance. Dec 7 2026 8-K exists (cover page only, content unverified). Bond size reported inconsistently ($20B in one report vs $25B in 10-Q).",
+            "follow_on": "Q2 2026 results already filed (revenue $7.8B). Next: Q3 10-Q filed (Sep 30 period)."
+          },
+          "news_sentiment": "neutral-to-mixed",
+          "setup": "Hold. Within cap, not undersized (position already above 2% target).",
+          "risk_flag": "WATCH - 10% NAV"
+        },
+        {
+          "ticker": "ANT",
+          "company": "UNVERIFIED - see flag",
+          "shares": 1,
+          "avg_price": 101,
+          "mark_price": 140.81,
+          "prior_close": 137.5,
+          "open_high_low": "unavailable (feed returned 0)",
+          "gap_pct": 2.41,
+          "since_last_run_pct": null,
+          "market_value_usd": 140.81,
+          "nav_pct": 5.81,
+          "unrealized_pnl_usd": 39.81,
+          "daily_pnl_usd": 3.31,
+          "risk": {
+            "over_35pct_nav": false,
+            "trim_shares_to_35pct": 0,
+            "two_pct_nav_target_usd": 48.44
+          },
+          "catalyst": {
+            "name": "none identified",
+            "status": "Ant International is private (no public ANT ticker found). Hiive indicative price $77 (Aug 2026). IBKR quote 52w low $73.85 and 90d $ volume $31B look inconsistent with a single listed stock."
+          },
+          "news_sentiment": "n/a",
+          "setup": "Hold pending identity check of contract conid 943990769. Do not size or act until verified.",
+          "risk_flag": "IDENTITY_UNVERIFIED"
+        }
+      ],
+      "flags": [
+        "SLS: REGAL topline appears already reported (Nov 17 2026). Prior log framed it as a pending binary - superseded. Verify primary 8-K.",
+        "SLS: 68.5% of NAV vs 35% cap. Trim-to-cap ~71 sh (~$812). Decision for Tom; no orders placed.",
+        "SLS: ~19% decline from Dec 14 buys (14.2) to Dec 17 close (11.46). Secondary sources cite downgrade, Russell removal, insider 10b5-1 sales.",
+        "ANT: holding labelled ANT (conid 943990769) does not match any public ticker found; the trade record shows a Nov 19 buy at $100. Verify contract before acting.",
+        "Prior log position history (SLS 69 sh, SPCX 2.6 sh, NAV $1,261) disagrees with IBKR and trade history. Log was last updated 2026-07-11. Current figures used here.",
+        "Dec 18 premarket futures data not found in search. Open/high/low not available from feed.",
+        "CING: 40 historical trades, no current position. Not in scope.",
+        "Cash ~15.4% of NAV (EUR 348), no margin."
+      ],
+      "scorecard": {
+        "nav_eur_base": 2260.32,
+        "unrealized_pnl_usd_total": -242.08,
+        "since_2026-07-11_mark_change": {
+          "SLS_pct": -10.89,
+          "SPCX_pct": 4.13
+        }
+      },
+      "trades_placed": 0
     }
   ]
 }
