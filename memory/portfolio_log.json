@@ -1,7 +1,7 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-12-20",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
@@ -66,6 +66,121 @@
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
       ]
+    },
+    {
+      "timestamp": "2026-12-20",
+      "run_type": "scheduled_premarket_readonly",
+      "data_note": "Run fired Sunday 2026-12-20; quotes are last-session (Fri 2026-12-18) IBKR snapshot data, not live premarket. No trades placed.",
+      "account": {
+        "base_currency": "EUR",
+        "nav_eur": 2223.44,
+        "nav_usd_converted": 2371.72,
+        "usd_eur_rate": 0.9374792,
+        "cash_eur": 348.15,
+        "cash_pct_nav": 15.66,
+        "gross_position_value_eur": 1875.29,
+        "leverage": "0.84",
+        "unrealized_pnl_eur_base": -289.38,
+        "margin_used": false,
+        "deposits_withdrawals_known": false,
+        "note": "Holdings differ materially from 2026-07-11 log (SLS 69->146 sh, SPCX 2.6->1.6 sh, ANT 0->1 sh). Intervening trades/deposits not in the log; cannot compute true return."
+      },
+      "positions": [
+        {
+          "ticker": "SLS",
+          "conid": 390872440,
+          "shares": 146,
+          "avg_price": 13.37,
+          "mark_price": 10.96,
+          "prior_close": 10.81,
+          "gap_pct": 1.39,
+          "nav_pct": 67.47,
+          "market_value_usd": 1600.16,
+          "unrealized_pnl_usd": -352.04,
+          "daily_pnl_usd": 21.9,
+          "since_last_run_pct": -14.11,
+          "trim_shares_to_35pct": 70.26,
+          "flag": "OVER_CONCENTRATED"
+        },
+        {
+          "ticker": "SPCX",
+          "conid": 890493863,
+          "shares": 1.6,
+          "avg_price": 159.89,
+          "mark_price": 155.46,
+          "prior_close": 154,
+          "gap_pct": 0.95,
+          "nav_pct": 10.49,
+          "market_value_usd": 248.74,
+          "unrealized_pnl_usd": -7.09,
+          "daily_pnl_usd": 2.34,
+          "since_last_run_pct": 6.54,
+          "trim_shares_to_35pct": 0,
+          "flag": "WITHIN_CAP"
+        },
+        {
+          "ticker": "ANT",
+          "conid": 943990769,
+          "shares": 1,
+          "avg_price": 101,
+          "mark_price": 151.3,
+          "prior_close": 155.07,
+          "gap_pct": -2.43,
+          "nav_pct": 6.38,
+          "market_value_usd": 151.3,
+          "unrealized_pnl_usd": 50.3,
+          "daily_pnl_usd": -3.77,
+          "since_last_run_pct": null,
+          "trim_shares_to_35pct": 0,
+          "flag": "IDENTITY_UNVERIFIED"
+        }
+      ],
+      "catalysts": {
+        "SLS": {
+          "status": "80th event reached 2026-10-28; final analysis triggered. Company guided topline primary-endpoint (OS) results for this quarter (Q4 2026). No topline found in search as of run.",
+          "days_to_guidance_end": 11,
+          "news_sentiment": "neutral-pending binary",
+          "sources": [
+            "https://www.globenewswire.com/news-release/2026/10/28/3390187/0/en/index.html"
+          ]
+        },
+        "SPCX": {
+          "status": "Bond: ~$25B senior unsecured, 5 tranches (2031-2056), Fitch BBB+ / Moody Baa1; reported spread widening 175->231bp. Lockup: staggered, sources conflict on first unlock (~early Aug after Q2 earnings vs Sep 9 milestone). Prior log claim of full lockup expiry 2026-12-08 is NOT corroborated.",
+          "sentiment": "negative-supply overhang",
+          "sources": [
+            "https://stocktwits.com/news-articles/markets/equity/spcx-bond-sale-debt-analyst-wait-better-entry/cZKUzKWR7OS",
+            "https://www.fool.com/investing/2026/07/04/precise-timeline-spacex-insider-dump-shares-retail/"
+          ]
+        },
+        "ANT": {
+          "status": "Search returned Anthropic (Nasdaq: ANT) IPO-related coverage, not a drug or biotech. No FDA/SEC catalyst. Price data conflicting across sources. Confirm the contract is the intended listing.",
+          "sentiment": "unverified"
+        }
+      },
+      "risk_sizing": {
+        "single_name_trim_threshold_pct": 35,
+        "SLS_action": "Trim ~70 sh to reach 35% NAV (leaves ~76 sh). Recommendation only; no order placed.",
+        "two_pct_nav_budget_usd": 47.43,
+        "note": "2% NAV figure is a risk budget, not a position size; no stop levels defined, so per-trade risk cannot be sized to 2% without a stop."
+      },
+      "trade_ideas": {
+        "SLS": "HOLD-TO-TRIM. Position is 67% NAV with a binary readout guided this quarter; a failed readout could cost roughly the whole position (about 67% of NAV). Recommend trimming toward 35% NAV before readout, not adding.",
+        "SPCX": "HOLD. Within cap. Watch first lockup/earnings date; bond oversubscription reduces credit-stress narrative.",
+        "ANT": "HOLD / verify. Confirm listing identity before any decision."
+      },
+      "flags": [
+        "SLS at 67.5% of NAV (vs 35% threshold); position doubled since July (69->146 sh) with a binary FDA-relevant readout guided for Q4 2026.",
+        "Account is 84% invested with no margin; cash 15.7% NAV.",
+        "Today is Sunday; no live premarket data. Monday open figures must be checked fresh before acting.",
+        "SPCX lockup dates conflict across sources; prior log lockup date (2026-12-08) not verified.",
+        "ANT ticker matches Anthropic in search; identity of the held listing should be confirmed in IBKR."
+      ],
+      "scorecard": {
+        "nav_eur_2026_07_11": 1107.73,
+        "nav_eur_2026_12_20": 2223.44,
+        "change_eur_gross": 1115.71,
+        "caveat": "Includes unknown deposits/trades; not a valid return figure."
+      }
     }
   ]
 }
