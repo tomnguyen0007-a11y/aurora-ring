@@ -1,7 +1,7 @@
 {
   "meta": {
     "created": "2026-07-11",
-    "last_run": "2026-07-11",
+    "last_run": "2026-12-21",
     "account_currency_base": "EUR",
     "risk_rules": {
       "single_name_nav_trim_threshold_pct": 35,
@@ -66,6 +66,182 @@
         "Zero USD cash buffer - account fully invested, no dry powder to add on weakness (not on margin, so no forced-liquidation risk).",
         "SPCX facing its first staggered lockup unlock in ~2-3 weeks; stock already down 4-5% pre-market with no negative credit news (bond was oversubscribed, investment-grade)."
       ]
+    },
+    {
+      "timestamp": "2026-12-21",
+      "run_type": "scheduled_premarket_research_ibkr",
+      "read_only": true,
+      "orders_placed": 0,
+      "gap_since_prior_run_days": 163,
+      "data_sources": {
+        "account": "IBKR get_account_summary / get_account_positions / get_account_balances (2026-12-21 pre-market)",
+        "prices": "IBKR get_price_snapshot (last timestamps for SLS are stale, ~75 min older than ANT/SPCX)",
+        "news": "WebSearch standard mode, 2026-12-21",
+        "script": "scripts/premarket-research.js (run with live JSON on stdin)"
+      },
+      "account": {
+        "base_currency": "EUR",
+        "nav_eur": 2237.96,
+        "nav_usd_equiv": 2395.69,
+        "usd_eur_rate": 0.9341586,
+        "net_liquidation_eur": 2237.96,
+        "cash_eur_equiv": 348.17,
+        "cash_breakdown": {"EUR": 15.53, "CZK": 8145.82},
+        "gross_position_value_eur": 1889.79,
+        "gross_position_value_usd": 2022.99,
+        "unrealized_pnl_usd": -293.93,
+        "realized_pnl": 0,
+        "leverage": "0.84",
+        "margin_used": false,
+        "buying_power_eur": 348.17
+      },
+      "positions": [
+        {
+          "ticker": "SLS",
+          "contract_id": 390872440,
+          "company": "SELLAS Life Sciences Group",
+          "shares": 146,
+          "avg_price": 13.37124589,
+          "mark_price": 11.06,
+          "prior_close": 10.81,
+          "gap_pct": 2.31,
+          "since_last_run_pct": -13.32,
+          "market_value": 1614.76,
+          "nav_pct": 67.4,
+          "unrealized_pnl": -337.44,
+          "daily_pnl": 36.50,
+          "high_52w": 24.89,
+          "low_52w": 2.41,
+          "catalyst": {
+            "name": "Phase 3 REGAL trial (Galinpepimut-S, AML) - overall survival primary endpoint, event-driven unblind",
+            "status": "80th event reached 2026-10-28 (GlobeNewswire). Final analysis triggered: database lock -> unblind -> stats. Company said preliminary topline would be announced in Q4 2026, by end of 2026. No topline release found in search as of 2026-12-21.",
+            "days_to_guided_topline": 10,
+            "next_check": "SELLAS IR / GlobeNewswire for topline PR; EDGAR 8-K index (no Dec 2026 8-K surfaced in search)"
+          },
+          "risk": {
+            "over_35pct_nav": true,
+            "trim_shares_to_reach_35pct": 70.19,
+            "trim_notional_usd_at_mark": 776.3,
+            "shares_kept_at_35pct": 75.81,
+            "two_pct_nav_target_usd": 47.91
+          },
+          "risk_flag": "OVER_CONCENTRATED - 67.4% of NAV vs 35% trim threshold; binary readout guided by end-2026"
+        },
+        {
+          "ticker": "SPCX",
+          "contract_id": 890493863,
+          "company": "Space Exploration Technologies Corp (SpaceX), Nasdaq: SPCX",
+          "shares": 1.6,
+          "avg_price": 159.894375,
+          "mark_price": 155.56,
+          "prior_close": 154.00,
+          "prior_close_note": "derived from snapshot change (+1.61) and positions daily_pnl; snapshot returned no prior_close field",
+          "gap_pct": 1.01,
+          "since_last_run_pct": 6.61,
+          "market_value": 248.90,
+          "nav_pct": 10.39,
+          "unrealized_pnl": -6.94,
+          "daily_pnl": 2.50,
+          "high_52w": 225.64,
+          "low_52w": 104.83,
+          "catalyst": {
+            "name": "IPO lockup and debt",
+            "status": "Full 180-day lockup expired at close 2026-12-08 (up to ~797.6M shares eligible; holders not obligated to sell). Musk shares locked until 2027-06-12. Prior log's 'late Jul/early Aug tranche' and 'Dec 8 expiry' are now historical. Bond: SpaceX announced inaugural senior unsecured notes offering 2026-06-22 to repay bridge loan; no December 2026 bond maturity or credit event found in search.",
+            "next_check": "Post-lockup supply / float reaction; any 8-K from SPCX (one dated 2026-12-07 listing Class A on Nasdaq surfaced, excerpt did not show event)"
+          },
+          "risk": {
+            "over_35pct_nav": false,
+            "trim_shares_to_reach_35pct": 0,
+            "two_pct_nav_target_usd": 47.91
+          },
+          "risk_flag": "WITHIN_CAP - lockup overhang largely past; credit/maturity item from prior log NOT verified"
+        },
+        {
+          "ticker": "ANT",
+          "contract_id": 943990769,
+          "company": "UNVERIFIED - search results point to ANTHROPIC PBC Class A (Nasdaq: ANT), listed 2026-11-19. Confirm against IBKR contract before relying on this.",
+          "shares": 1,
+          "avg_price": 101,
+          "mark_price": 151.45,
+          "prior_close": 155.07,
+          "gap_pct": -2.33,
+          "since_last_run_pct": null,
+          "not_in_prior_log": true,
+          "market_value": 151.45,
+          "nav_pct": 6.32,
+          "unrealized_pnl": 50.45,
+          "daily_pnl": -3.62,
+          "high_52w": 155.99,
+          "low_52w": 73.85,
+          "catalyst": {
+            "name": "Post-IPO (no confirmed catalyst in window)",
+            "status": "Search sources conflict on price history. One calendar lists no confirmed catalysts for Dec 6-19. Headlines: TD Cowen Buy (2026-12-14), share unlock headline (2026-12-14) with overnight decline. CFO sold 830k shares 2026-12-01 at $89.30 per one source. Next earnings date not confirmed.",
+            "next_check": "Confirm ticker/CUSIP with IBKR contract; check unlock schedule"
+          },
+          "risk": {
+            "over_35pct_nav": false,
+            "trim_shares_to_reach_35pct": 0,
+            "two_pct_nav_target_usd": 47.91
+          },
+          "risk_flag": "NEW POSITION vs prior log - identity and source data need verification"
+        }
+      ],
+      "reconciliation": {
+        "usd_stock_value_balance": 2022.99,
+        "sum_of_position_market_values_usd": 2015.11,
+        "difference_usd": 7.88,
+        "note": "Unexplained difference between balances and positions endpoints. Verify before acting on NAV %."
+      },
+      "position_changes_since_2026-07-11": {
+        "SLS": "69 -> 146 shares (+77); avg cost 14.33 -> 13.37",
+        "SPCX": "2.6 -> 1.6 shares (-1.0); avg cost 171.12 -> 159.89",
+        "ANT": "new position, 1 share @ 101"
+      },
+      "scorecard": {
+        "nav_usd_2026-07-11": 1261.21,
+        "nav_usd_2026-12-21": 2395.69,
+        "nav_change_usd": 1134.48,
+        "nav_change_note": "Not a clean performance figure: deposits/withdrawals and share trades between runs are not visible in this routine's data. Cannot be attributed to trading returns from available inputs.",
+        "unrealized_pnl_usd_2026-07-11": -172.41,
+        "unrealized_pnl_usd_2026-12-21": -293.93,
+        "sls_since_last_run_pct": -13.32,
+        "spcx_since_last_run_pct": 6.61
+      },
+      "strategy": {
+        "SLS": {
+          "levels": {"prior_close": 10.81, "open": null, "high_day": null, "low_day": null, "vwap_proxy": "n/a", "cost_basis": 13.37, "gap_pct": 2.31, "premarket_note": "snapshot last 10.96 at older timestamp; positions mark 11.06 used"},
+          "catalyst_playbook": {
+            "days_to_catalyst": "~10 days to guided end-2026 topline (event-driven; could slip)",
+            "hold_trim_add": "TRIM candidate: 70 shares (~$776) to get back under 35% NAV ahead of binary. Add: not supported (over cap).",
+            "news_impact": "Binary. Positive topline could re-rate sharply; negative could gap well below $10. Position is 67% of NAV, so outcome dominates the account."
+          },
+          "risk_sizing": "Over 35% cap by ~2x. 2% NAV = $47.91, so the current position is about 34x the 2% risk unit.",
+          "trade_idea": {"sentiment_score": "neutral (no topline yet; 80th event positive but not outcome)", "setup": "TRIM-TO-CAP into binary (decision for user; no order placed)"}
+        },
+        "SPCX": {
+          "levels": {"prior_close": 154.00, "cost_basis": 159.89, "gap_pct": 1.01},
+          "catalyst_playbook": {"days_to_catalyst": "none scheduled that is confirmed", "hold_trim_add": "HOLD. Within cap.", "news_impact": "Lockup overhang largely past; watch float-driven volatility."},
+          "risk_sizing": "10.4% NAV; within cap. 2% unit = $47.91 is ~5x position value.",
+          "trade_idea": {"sentiment_score": "neutral", "setup": "HOLD"}
+        },
+        "ANT": {
+          "levels": {"prior_close": 155.07, "cost_basis": 101, "gap_pct": -2.33},
+          "catalyst_playbook": {"days_to_catalyst": "unconfirmed", "hold_trim_add": "HOLD. Single share; sizing immaterial.", "news_impact": "Unlock headline overnight decline; analyst buy."},
+          "risk_sizing": "6.3% NAV; within cap.",
+          "trade_idea": {"sentiment_score": "mixed (analyst positive, unlock negative, source data conflicts)", "setup": "HOLD pending identity check"}
+        }
+      },
+      "flags": [
+        "SLS is 67.4% of NAV (cap 35%). Guided topline by end-2026 is ~10 days out. Single-name binary risk dominates the account.",
+        "SLS guidance check: company said 80th event (2026-10-28) -> topline this quarter. No topline release surfaced in search; confirm on IR page before acting.",
+        "SPCX: prior log's catalyst dates are stale. Full lockup expired 2026-12-08. The 'credit/maturity' item could not be verified.",
+        "ANT is a new position vs prior log, with unverified identity (search points to Anthropic PBC Class A). Confirm the IBKR contract.",
+        "Reconciliation: USD stock balance (2022.99) vs positions sum (2015.11) differ by $7.88.",
+        "Cash buffer is EUR ~348 (no margin). No add capacity beyond that.",
+        "CING: not held, not researched.",
+        "Pre-market index futures search returned nothing for 2026-12-21; no market-level read available from this routine."
+      ],
+      "no_trades_placed": true
     }
   ]
 }
